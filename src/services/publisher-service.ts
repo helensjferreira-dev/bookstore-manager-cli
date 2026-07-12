@@ -1,0 +1,106 @@
+import { PublisherRepository } from "../repositories/publisher-repository.js";
+import type { Publisher } from "../models/publisher.js";
+
+export class PublisherService {
+    constructor (
+        private readonly publisherRepository: PublisherRepository) {
+
+        }
+
+        public async createPublisher(publisher: Publisher): Promise<void> {
+            try {
+                if (!publisher.name.trim()) {
+                    throw new Error('Publisher name is required.');
+                    
+                }
+                if (publisher.name.trim().length < 3) {
+                    throw new Error('Publisher name must contain at least 3 characters.');
+                }
+                await this.publisherRepository.createPublisher(publisher);
+                
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error('Error creating publisher:', error);
+                    throw error;
+                }
+                throw new Error('Unknown error while creating publisher.');
+            }
+        }
+        public async listPublishers(): Promise<Publisher[]> {
+            try {
+                return await this.publisherRepository.listPublishers();
+
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error('Error listing publisher:', error);
+                    throw error;
+                }
+                throw new Error('Unknown error while listing publisher.');
+            }
+        }
+        public async findPublisherById(id: number): Promise<Publisher | null> {
+            try {
+                if (id <= 0) {
+                    throw new Error('Invalid publisher id.');
+                }
+                return await this.publisherRepository.findPublisherById(id);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error('Error finding publisher by id:', error);
+                    throw error;
+                }
+                throw new Error('Unknown error while finding publisher.');
+            }
+        }
+        public async updatePublisher (publisher: Publisher): Promise<void> {
+            try {
+                if (publisher.id <= 0) {
+                    throw new Error('Invalid publisher id.');
+                }
+                if (!publisher.name.trim()) {
+                    throw new Error('Publisher name is required.');
+                    
+                }
+                if (publisher.name.trim().length <3) {
+                    throw new Error('Publisher name must contain at least 3 characters.');
+                }
+                const existingPublisher = await this.publisherRepository.findPublisherById(publisher.id);
+                if (!existingPublisher) {
+                    throw new Error('Publisher not found.');
+
+                }
+                await this.publisherRepository.updatePublisher(publisher);                
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error('Error updating publisher:', error);
+                    throw error;
+                }
+                throw new Error('Unknown error while updating publisher.');
+            }
+        }           
+        public async deletePublisher (id: number): Promise<void> {
+            try {
+                if (id <= 0) {
+                    throw new Error('Invalid publisher id.');
+                }              
+
+                const existingPublisher = await this.publisherRepository.findPublisherById(id);
+                if (!existingPublisher) {
+                    throw new Error('Publisher not found.');
+
+                }
+                await this.publisherRepository.deletePublisher(id);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error('Error deleting publisher:', error);
+                    throw error;
+                }
+                throw new Error('Unknown error while deleting publisher.');
+            }
+        }                        
+}
