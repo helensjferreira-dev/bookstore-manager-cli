@@ -72,6 +72,10 @@ export class AuthorService {
             if (!author.nationality.trim()) {
                 throw new Error('Author nationality is required.');
             }
+            const existingAuthor = await this.authorRepository.findAuthorById(author.id)
+            if (!existingAuthor) {
+                throw new Error('Author not found.');
+            }
             await this.authorRepository.updateAuthor(author);
 
         }
@@ -88,6 +92,12 @@ export class AuthorService {
             if (id <= 0) {
                 throw new Error('Invalid author id.');
 }
+            const author = await this.authorRepository.findAuthorById(id);
+
+            if (!author) {
+                throw new Error ('Author not found.');
+            }
+            
             await this.authorRepository.deleteAuthor(id);
             
         }
