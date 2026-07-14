@@ -123,6 +123,66 @@ export class BookRepository {
         throw new Error ('Uknown error while finding book.');
     }
 }
+    public async decreaseAvailableQuantity(
+        bookId: number
+    ): Promise<void> {
+        try {
+
+            const query = `
+                UPDATE books
+                SET
+                    available_quantity = available_quantity - 1,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE id = $1;
+            `;
+
+            await pool.query(query, [bookId]);
+
+        } catch (error) {
+
+            if (error instanceof Error) {
+                console.error(
+                    'Error decreasing book quantity:',
+                    error
+                );
+                throw error;
+            }
+
+            throw new Error(
+                'Unknown error while decreasing book quantity.'
+            );
+        }
+    }
+    public async increaseAvailableQuantity(
+    bookId: number
+): Promise<void> {
+    try {
+
+        const query = `
+            UPDATE books
+            SET
+                available_quantity = available_quantity + 1,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = $1;
+        `;
+
+        await pool.query(query, [bookId]);
+
+    } catch (error) {
+
+        if (error instanceof Error) {
+            console.error(
+                'Error increasing book quantity:',
+                error
+            );
+            throw error;
+        }
+
+        throw new Error(
+            'Unknown error while increasing book quantity.'
+        );
+    }
+}
     public async updateBook (book: Book): Promise<void> {
     try {
         const query = `

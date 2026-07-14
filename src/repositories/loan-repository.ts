@@ -192,20 +192,4 @@ export class LoanRepository {
         throw new Error ('Uknown error while updating loan.');
     }
 }
-    public async deleteLoan (id: number): Promise<void> {
-    try {
-        const query = `
-        DELETE FROM loans 
-        WHERE id = $1;
-        `;
-        await pool.query(query, [id]);
-
-    } catch (error) {
-        if (error instanceof Error) {
-            console.error('Error deleting loan:', error);
-            throw error;
-        }
-        throw new Error ('Uknown error while deleting loan.');
-    }
-}
 }
