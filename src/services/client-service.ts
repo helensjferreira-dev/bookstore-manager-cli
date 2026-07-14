@@ -1,8 +1,10 @@
 import { ClientRepository } from '../repositories/client-repository.js';
+import { LoanRepository } from '../repositories/loan-repository.js';
 import type { Client } from '../models/client.js'; 
 
+
 export class ClientService {
-    constructor (private readonly clientRepository: ClientRepository
+    constructor (private readonly clientRepository: ClientRepository,        private readonly loanRepository: LoanRepository
     ) {
     }
 
@@ -213,6 +215,11 @@ const existingEmailClient =
                 if (!existingIdClient) {
                     throw new Error('Client not found.');
                 }
+                const activeLoans = await this.loanRepository.findActiveLoansByClientId(id);
+                if (activeLoans.length > 0) {
+                    throw new Error('Client cannot be deleted because it has active loans.');
+                }
+
                 await this.clientRepository.deleteClient(id);
 
         } catch (error) {

@@ -1,10 +1,11 @@
 import { BookRepository } from '../repositories/book-repository.js'; 
 import { AuthorRepository } from '../repositories/author-repository.js';
 import { PublisherRepository } from '../repositories/publisher-repository.js';
+import { LoanRepository } from '../repositories/loan-repository.js';
 import type { Book } from '../models/book.js';
 
 export class BookService {
-    constructor (private readonly bookRepository: BookRepository,private readonly  authorRepository: AuthorRepository,private readonly  publisherRepository: PublisherRepository
+    constructor (private readonly bookRepository: BookRepository,private readonly  authorRepository: AuthorRepository, private readonly  publisherRepository: PublisherRepository, private readonly loanRepository: LoanRepository
     ) {
     }
 
@@ -190,6 +191,10 @@ export class BookService {
                 if (!existingBook) {
                     throw new Error('Book not found.');
 
+                }
+                const activeLoans = await this.loanRepository.findActiveLoansByBookId(id);
+                if (activeLoans.length > 0) {
+                    throw new Error('Book cannot be deleted because it has active loans.');
                 }
                 await this.bookRepository.deleteBook(id);
 

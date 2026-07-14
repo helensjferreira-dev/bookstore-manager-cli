@@ -1,10 +1,12 @@
 // Repository and model imports
 import { AuthorRepository } from '../repositories/author-repository.js';
+import { BookRepository } from '../repositories/book-repository.js';
 import type  { Author } from '../models/author.js';
 
 export class AuthorService {
     constructor (
-        private readonly authorRepository: AuthorRepository) {
+        private readonly authorRepository: AuthorRepository,
+    private readonly bookRepository: BookRepository) {
 
         }
     public async createAuthor (author: Author): Promise<void> {
@@ -96,6 +98,10 @@ export class AuthorService {
 
             if (!author) {
                 throw new Error ('Author not found.');
+            }
+            const books = await this.bookRepository.findBooksByAuthorId(id);
+            if (books.length > 0) {
+                throw new Error('Author cannot be deleted because it is linked to books.');
             }
             
             await this.authorRepository.deleteAuthor(id);

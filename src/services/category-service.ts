@@ -94,6 +94,10 @@ export class CategoryService {
                     throw new Error('Category not found.');
 
                 }
+                const isAssigned = await this.categoryRepository.hasBooksAssigned(id);
+                if (isAssigned) {
+                    throw new Error('Category cannot be deleted because it is assigned to books.');
+                }
                 await this.categoryRepository.deleteCategory(id);
 
         } catch (error) {

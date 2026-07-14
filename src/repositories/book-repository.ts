@@ -123,6 +123,65 @@ export class BookRepository {
         throw new Error ('Uknown error while finding book.');
     }
 }
+
+    public async findBooksByAuthorId(authorId: number): Promise<Book[]> {
+        try {
+        const query = `
+        SELECT 
+        id,
+        title,
+        isbn,
+        publication_year AS "publicationYear",
+        total_quantity AS "totalQuantity",
+        available_quantity AS "availableQuantity",
+        author_id AS "authorId",
+        publisher_id AS "publisherId",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt" FROM books 
+        WHERE author_id = $1;
+        `;
+        const result = await pool.query(query, [authorId]);
+        
+        return result.rows as Book[];
+
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error('Error finding book by author id:', error);
+            throw error;
+        }
+        throw new Error ('Uknown error while finding book.');
+    }
+        
+    }
+    public async findBooksByPublisherId(publisherId: number): Promise<Book[]> {
+        try {
+        const query = `
+        SELECT 
+        id,
+        title,
+        isbn,
+        publication_year AS "publicationYear",
+        total_quantity AS "totalQuantity",
+        available_quantity AS "availableQuantity",
+        author_id AS "authorId",
+        publisher_id AS "publisherId",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt" FROM books 
+        WHERE publisher_id = $1;
+        `;
+        const result = await pool.query(query, [publisherId]);
+        
+        return result.rows as Book[];
+
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error('Error finding book by publisher id:', error);
+            throw error;
+        }
+        throw new Error ('Uknown error while finding book.');
+    }   
+    }
+
     public async decreaseAvailableQuantity(
         bookId: number
     ): Promise<void> {

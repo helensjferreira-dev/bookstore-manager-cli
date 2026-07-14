@@ -140,6 +140,39 @@ public async assignCategoryToBook (
     
 }
 
+public async hasBooksAssigned(
+    categoryId: number
+): Promise<boolean> {
+    try {
+
+        const query = `
+            SELECT 1
+            FROM book_categories
+            WHERE category_id = $1
+            LIMIT 1;
+        `;
+
+        const result =
+            await pool.query(query, [categoryId]);
+
+        return result.rows.length > 0;
+
+    } catch (error) {
+
+        if (error instanceof Error) {
+            console.error(
+                'Error checking category assignment:',
+                error
+            );
+            throw error;
+        }
+
+        throw new Error(
+            'Unknown error while checking category assignment.'
+        );
+    }
+}
+
 public async removeCategoryFromBook (
     bookId: number,
     categoryId: number

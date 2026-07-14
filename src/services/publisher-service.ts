@@ -1,9 +1,10 @@
 import { PublisherRepository } from "../repositories/publisher-repository.js";
+import { BookRepository } from "../repositories/book-repository.js";
 import type { Publisher } from "../models/publisher.js";
 
 export class PublisherService {
     constructor (
-        private readonly publisherRepository: PublisherRepository) {
+        private readonly publisherRepository: PublisherRepository, private readonly bookRepository: BookRepository) {
 
         }
 
@@ -93,6 +94,12 @@ export class PublisherService {
                     throw new Error('Publisher not found.');
 
                 }
+
+                const books = await this.bookRepository.findBooksByPublisherId(id);
+                if (books.length > 0) {
+                    throw new Error('Publisher cannot be deleted because it is linked to books.');
+                }
+
                 await this.publisherRepository.deletePublisher(id);
 
             } catch(error) {
