@@ -113,6 +113,34 @@ export class ClientRepository {
         throw new Error ('Uknown error while finding client.');
     }
 }
+    public async findClientByEmail (email: string): Promise<Client | null> {
+    try {
+        const query = `
+        SELECT 
+        id,
+        name,
+        cpf,
+        email,
+        phone,
+        birth_date AS "birthDate",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt" FROM clients 
+        WHERE email = $1;
+        `;
+        const result = await pool.query(query, [email]);
+        if (result.rows.length === 0) {
+            return null;
+        }
+        return result.rows[0] as Client;
+
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error('Error finding client by email:', error);
+            throw error;
+        }
+        throw new Error ('Uknown error while finding client.');
+    }
+}
     public async updateClient (client: Client): Promise<void> {
     try {
         const query = `
