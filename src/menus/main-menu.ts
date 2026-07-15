@@ -1,5 +1,7 @@
 import { rl } from '../utils/readline-util.js';
 import { showAuthorMenu } from './author-menu.js';
+import { showCategoryMenu } from './category-menu.js';
+import { showPublisherMenu } from './publisher-menu.js';
 
 export async function showMainMenu(): Promise<void> {
     let option = '';
@@ -30,10 +32,10 @@ export async function showMainMenu(): Promise<void> {
             await showAuthorMenu();
             break;
         case '2':
-            console.log('Menu de Editoras');
+            await showPublisherMenu();
             break;
         case '3':
-            console.log('Menu de Categorias');
+            await showCategoryMenu();
             break;
         case '4':
             console.log('Menu de Livros');
