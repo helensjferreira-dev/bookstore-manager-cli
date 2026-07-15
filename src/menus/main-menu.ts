@@ -1,0 +1,67 @@
+import { rl } from '../utils/readline-util.js';
+
+export async function showMainMenu(): Promise<void> {
+    let option = '';
+
+    while (option !== '0') {
+        console.clear();
+        console.log(`
+==================================
+      BOOKSTORE  MANAGER  CLI
+==================================
+
+1 - Autores
+2 - Editoras
+3 - Categorias
+4 - Livros
+5 - Clientes
+6 - Empréstimos
+7 - Relatórios
+
+0 - Encerrar Aplicação
+            `);
+    option = await rl.question(
+        'Escolha uma opção: '
+    );
+
+    switch (option) {
+        case '1':
+            console.log('Menu de Autores');
+            break;
+        case '2':
+            console.log('Menu de Editoras');
+            break;
+        case '3':
+            console.log('Menu de Categorias');
+            break;
+        case '4':
+            console.log('Menu de Livros');
+            break;
+        case '5':
+            console.log('Menu de Clientes');
+            break;
+        case '6':
+            console.log('Menu de Empréstimos');
+            break;
+        case '7':
+            console.log('Menu de Relatórios');
+            break;
+        case '0':
+            console.log('Encerrando a aplicação.');
+            console.log(
+                '\nObrigado por utilizar o BookStore Manager CLI.'
+            )
+            break;
+        default:
+            console.log('Opção inválida.');
+            
+    }
+    if (option !== '0') {
+        await rl.question(
+            '\nPressione ENTER para continuar...'
+        )
+
+    }
+    }
+    rl.close();
+}
