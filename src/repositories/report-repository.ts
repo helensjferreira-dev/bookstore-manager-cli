@@ -25,10 +25,10 @@ export class ReportRepository {
 
     } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing available books.', error);
+                    console.error('Error listing library inventory.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing available books.');
+                throw new Error ('Unknown error while listing library inventory.');
     }
 }
     public async listActiveLoans (): Promise<any[]> {
@@ -84,7 +84,7 @@ export class ReportRepository {
                 throw new Error ('Unknown error while listing available books.');
     }
 }
-    public async overdueLoans (): Promise<any[]> {
+    public async listOverdueLoans (): Promise<any[]> {
             try {
                 const query = `
                 SELECT 
@@ -195,7 +195,7 @@ export class ReportRepository {
     }
 }
 
-    public async listBorrowedBooks(): Promise<any[]> {
+    public async listCurrentBorrowedBooks(): Promise<any[]> {
     try {
 
         const query = `
