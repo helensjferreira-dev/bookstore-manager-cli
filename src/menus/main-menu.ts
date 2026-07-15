@@ -1,4 +1,5 @@
 import { rl } from '../utils/readline-util.js';
+import { showAuthorMenu } from './author-menu.js';
 
 export async function showMainMenu(): Promise<void> {
     let option = '';
@@ -26,7 +27,7 @@ export async function showMainMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Menu de Autores');
+            await showAuthorMenu();
             break;
         case '2':
             console.log('Menu de Editoras');
