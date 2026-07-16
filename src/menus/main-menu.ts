@@ -3,6 +3,7 @@ import { showAuthorMenu } from './author-menu.js';
 import { showBookMenu } from './book-menu.js';
 import { showCategoryMenu } from './category-menu.js';
 import { showClientMenu } from './client-menu.js';
+import { showLoanMenu } from './loan-menu.js';
 import { showPublisherMenu } from './publisher-menu.js';
 
 export async function showMainMenu(): Promise<void> {
@@ -46,7 +47,7 @@ export async function showMainMenu(): Promise<void> {
             await showClientMenu();
             break;
         case '6':
-            console.log('Menu de Empréstimos');
+            await showLoanMenu();
             break;
         case '7':
             console.log('Menu de Relatórios');
