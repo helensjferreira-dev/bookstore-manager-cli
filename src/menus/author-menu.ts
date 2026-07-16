@@ -1,3 +1,5 @@
+import { authorController } from "../config/dependencies.js";
+import type { Author } from "../models/author.js";
 import { rl } from "../utils/readline-util.js";
 
 export async function showAuthorMenu(): Promise<void> {
@@ -25,19 +27,128 @@ export async function showAuthorMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Cadastrar');
+            try {
+                
+                const name = await rl.question(
+                'Nome do autor: '
+                );
+                const nationality = await rl.question(
+                    'Nacionalidade: '
+                );
+
+                await authorController.createAuthor({
+                    name, nationality
+                } as Author);
+                console.log('\nAutor cadastrado com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '2':
-            console.log('Listar');
+            try {
+
+                const authors = await authorController.listAuthors();
+                console.table(authors);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '3':
-            console.log('Buscar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do autor: '
+                    )
+                );
+
+                const author = await authorController.findAuthorById(id);
+                if (!author) {
+                    console.log(
+                        '\nAutor não encontrado.');
+                        break;
+                }
+                console.log(`
+ID: ${author.id}
+Nome: ${author.name}
+Nacionalidade: ${author.nationality}
+`)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '4':
-            console.log('Atualizar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do autor: '
+                    )
+                );
+
+                const author = await authorController.findAuthorById(id);
+                if (!author) {
+                    console.log(
+                        '\nAutor não encontrado.');
+                        break;
+                }
+
+                const name = await rl.question('Novo nome: ');
+                const nationality = await rl.question(
+                    'Nova nacionalidade: '
+                );
+
+                await authorController.updateAuthor({
+                    id, name, nationality} as Author);
+                console.log('\nAutor atualizado com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '5':
-            console.log('Remover');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do autor: '
+                    )
+                );
+
+                const author = await authorController.findAuthorById(id);
+                if (!author) {
+                    console.log(
+                        '\nAutor não encontrado.');
+                        break;
+                }
+                await authorController.deleteAuthor(id);
+                console.log('\nAutor removido com sucesso.')
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
 
         case '0':
@@ -51,9 +162,6 @@ export async function showAuthorMenu(): Promise<void> {
         await rl.question(
             '\nPressione ENTER para continuar...'
         )
-
     }
     }  
-
-
 }
