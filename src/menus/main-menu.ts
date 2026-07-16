@@ -5,6 +5,7 @@ import { showCategoryMenu } from './category-menu.js';
 import { showClientMenu } from './client-menu.js';
 import { showLoanMenu } from './loan-menu.js';
 import { showPublisherMenu } from './publisher-menu.js';
+import { showReportMenu } from './report-menu.js';
 
 export async function showMainMenu(): Promise<void> {
     let option = '';
@@ -50,7 +51,7 @@ export async function showMainMenu(): Promise<void> {
             await showLoanMenu();
             break;
         case '7':
-            console.log('Menu de Relatórios');
+            await showReportMenu();
             break;
         case '0':
             console.log('Encerrando a aplicação.');
