@@ -1,3 +1,5 @@
+import { clientController } from "../config/dependencies.js";
+import type { Client } from "../models/client.js"; 
 import { rl } from "../utils/readline-util.js";
 
 export async function showClientMenu(): Promise<void> {
@@ -26,22 +28,179 @@ export async function showClientMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Cadastrar');
+            try {
+                
+                const name = await rl.question(
+                'Informe o nome do cliente: '
+                );
+                const cpf = await rl.question(
+                    'Informe o CPF: '
+                );
+                const email = await rl.question(
+                    'Informe o e-mail: '
+                );
+                const phone = await rl.question(
+                    'Informe o telefone: '
+                );
+                const birthDate = new Date(await rl.question(
+                    'Informe a data de nascimento: '
+                ));
+
+                await clientController.createClient({
+                    name, cpf, email, phone, birthDate
+                } as Client);
+                console.log('\nCliente cadastrado com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
         case '2':
-            console.log('Listar');
+            try {
+
+                const clients = await clientController.listClients();
+                console.table(clients);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '3':
-            console.log('Buscar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do cliente: '
+                    )
+                );
+
+                const client = await clientController.findClientById(id);
+                if (!client) {
+                    console.log(
+                        '\nCliente não encontrado.');
+                        break;
+                }
+                console.log(`
+ID: ${client.id}
+Nome: ${client.name}
+CPF: ${client.cpf}
+E-mail: ${client.email}
+Telefone: ${client.phone}
+Data de Nascimento: ${client.birthDate}
+`)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '4':
-            console.log('Buscar CPF');
+            try {
+
+                const cpf =                    await rl.question(
+                        'Informe o CPF do cliente: '
+                );
+
+                const client = await clientController.findClientByCpf(cpf);
+                if (!client) {
+                    console.log(
+                        '\nCliente não encontrado.');
+                        break;
+                }
+                console.log(`
+ID: ${client.id}
+Nome: ${client.name}
+CPF: ${client.cpf}
+E-mail: ${client.email}
+Telefone: ${client.phone}
+Data de Nascimento: ${client.birthDate}
+`)
+
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
         case '5':
-            console.log('Atualizar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do cliente: '
+                    )
+                );
+
+                const client = await clientController.findClientById(id);
+                if (!client) {
+                    console.log(
+                        '\nCliente não encontrado.');
+                        break;
+                }
+
+                const name = await rl.question('Novo nome: ');
+                const cpf = await rl.question(
+                    'Novo CPF: '
+                );
+                const email = await rl.question(
+                    'Novo e-mail: '
+                );
+                const phone = await rl.question(
+                    'Novo telefone: '
+                );
+                const birthDate = new Date(await rl.question(
+                    'Nova data de Nascimento: '
+                ));
+
+                await clientController.updateClient({
+                    id, name, cpf, email, phone, birthDate} as Client);
+                console.log('\nCliente atualizado com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '6':
-            console.log('Remover');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do cliente: '
+                    )
+                );
+
+                const client = await clientController.findClientById(id);
+                if (!client) {
+                    console.log(
+                        '\nCliente não encontrado.');
+                        break;
+                }
+                await clientController.deleteClient(id);
+                console.log('\nCliente removido com sucesso.')
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
 
         case '0':
@@ -55,9 +214,6 @@ export async function showClientMenu(): Promise<void> {
         await rl.question(
             '\nPressione ENTER para continuar...'
         )
-
     }
     }  
-
-
 }
