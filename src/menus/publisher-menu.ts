@@ -1,3 +1,5 @@
+import { publisherController } from "../config/dependencies.js";
+import type { Publisher } from "../models/publisher.js";
 import { rl } from "../utils/readline-util.js";
 
 export async function showPublisherMenu(): Promise<void> {
@@ -25,19 +27,149 @@ export async function showPublisherMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Cadastrar');
+            try {
+                
+                const name = await rl.question(
+                'Nome da editora: '
+                );
+                const city = await rl.question(
+                    'Cidade: '
+                );
+                const email = await rl.question(
+                    'E-mail: '
+                );
+                const phone = await rl.question(
+                    'Telefone: '
+                );
+                const website = await rl.question(
+                    'Site: '
+                );
+
+                await publisherController.createPublisher({
+                    name, city, email, phone, website
+                } as Publisher);
+                console.log('\nEditora cadastrada com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
         case '2':
-            console.log('Listar');
+            try {
+
+                const publishers = await publisherController.listPublishers();
+                console.table(publishers);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '3':
-            console.log('Buscar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da editora: '
+                    )
+                );
+
+                const publisher = await publisherController.findPublisherById(id);
+                if (!publisher) {
+                    console.log(
+                        '\nEditora não encontrada.');
+                        break;
+                }
+                console.log(`
+ID: ${publisher.id}
+Nome: ${publisher.name}
+Cidade: ${publisher.city}
+E-mail: ${publisher.email}
+Telefone: ${publisher.phone}
+Site: ${publisher.website}
+`)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '4':
-            console.log('Atualizar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da editora: '
+                    )
+                );
+
+                const publisher = await publisherController.findPublisherById(id);
+                if (!publisher) {
+                    console.log(
+                        '\nEditora não encontrada.');
+                        break;
+                }
+
+                const name = await rl.question('Novo nome: ');
+                const city = await rl.question(
+                    'Nova cidade: '
+                );
+                const email = await rl.question(
+                    'Novo e-mail: '
+                );
+                const phone = await rl.question(
+                    'Novo telefone: '
+                );
+                const website = await rl.question(
+                    'Novo site: '
+                );
+
+                await publisherController.updatePublisher({
+                    id, name, city, email, phone, website} as Publisher);
+                console.log('\nEditora atualizada com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '5':
-            console.log('Remover');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da editora: '
+                    )
+                );
+
+                const publisher = await publisherController.findPublisherById(id);
+                if (!publisher) {
+                    console.log(
+                        '\nEditora não encontrada.');
+                        break;
+                }
+                await publisherController.deletePublisher(id);
+                console.log('\nEditora removida com sucesso.')
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
 
         case '0':
@@ -51,9 +183,6 @@ export async function showPublisherMenu(): Promise<void> {
         await rl.question(
             '\nPressione ENTER para continuar...'
         )
-
     }
     }  
-
-
 }

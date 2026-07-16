@@ -1,3 +1,5 @@
+import { categoryController } from "../config/dependencies.js";
+import type { Category } from "../models/category.js";
 import { rl } from "../utils/readline-util.js";
 
 export async function showCategoryMenu(): Promise<void> {
@@ -25,19 +27,128 @@ export async function showCategoryMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Cadastrar');
+            try {
+                
+                const name = await rl.question(
+                'Nome da categoria: '
+                );
+                const description = await rl.question(
+                    'Descrição: '
+                );
+
+                await categoryController.createCategory({
+                    name, description
+                } as Category);
+                console.log('\nCategoria cadastrada com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
         case '2':
-            console.log('Listar');
+            try {
+
+                const categories = await categoryController.listCategories();
+                console.table(categories);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '3':
-            console.log('Buscar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da categoria: '
+                    )
+                );
+
+                const category = await categoryController.findCategoryById(id);
+                if (!category) {
+                    console.log(
+                        '\nCategoria não encontrada.');
+                        break;
+                }
+                console.log(`
+ID: ${category.id}
+Nome: ${category.name}
+Descrição: ${category.description}
+`)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '4':
-            console.log('Atualizar');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da categoria: '
+                    )
+                );
+
+                const category = await categoryController.findCategoryById(id);
+                if (!category) {
+                    console.log(
+                        '\nCategoria não encontrada.');
+                        break;
+                }
+
+                const name = await rl.question('Novo nome: ');
+                const description = await rl.question(
+                    'Nova descrição: '
+                );
+
+                await categoryController.updateCategory({
+                    id, name, description} as Category);
+                console.log('\nCategoria atualizada com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '5':
-            console.log('Remover');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID da categoria: '
+                    )
+                );
+
+                const category = await categoryController.findCategoryById(id);
+                if (!category) {
+                    console.log(
+                        '\nCategoria não encontrada.');
+                        break;
+                }
+                await categoryController.deleteCategory(id);
+                console.log('\nCategoria removida com sucesso.')
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
 
         case '0':
@@ -51,9 +162,6 @@ export async function showCategoryMenu(): Promise<void> {
         await rl.question(
             '\nPressione ENTER para continuar...'
         )
-
     }
     }  
-
-
 }
