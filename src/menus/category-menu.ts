@@ -1,4 +1,4 @@
-import { categoryController } from "../config/dependencies.js";
+import { bookController, categoryController } from "../config/dependencies.js";
 import type { Category } from "../models/category.js";
 import { rl } from "../utils/readline-util.js";
 
@@ -17,6 +17,10 @@ export async function showCategoryMenu(): Promise<void> {
 3 - Buscar Categoria por ID
 4 - Atualizar Categoria
 5 - Remover Categoria
+
+6 - Associar Categoria a Livro
+7 - Remover Categoria de Livro
+8 - Listar Categorias de um Livro
 
 0 - Voltar ao Menu Principal
 
@@ -142,6 +146,93 @@ Descrição: ${category.description}
                 }
                 await categoryController.deleteCategory(id);
                 console.log('\nCategoria removida com sucesso.')
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
+            break;
+
+        case '6':
+            try {
+
+                const categories = await categoryController.listCategories();
+                console.log('Categorias disponíveis');                
+                console.table(categories);
+
+                const categoryId = Number(await rl.question(
+                    'Informe o ID da categoria: '
+                ));
+                const books = await bookController.listBooks();
+                console.log('Livros cadastrados');
+                console.table(books);                
+                const bookId = Number(await rl.question(
+                    'Informe o ID do livro: '
+                ));             
+
+                await categoryController.assignCategoryToBook(bookId, categoryId)
+
+                console.log('\nCategoria associada ao livro com sucesso.');
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
+            break;
+
+        case '7':
+            try {
+
+                const categories = await categoryController.listCategories();
+                console.log('Categorias disponíveis');                
+                console.table(categories);
+
+                const categoryId = Number(await rl.question(
+                    'Informe o ID da categoria: '
+                ));
+                const books = await bookController.listBooks();
+                console.log('Livros cadastrados');
+                console.table(books);                
+                const bookId = Number(await rl.question(
+                    'Informe o ID do livro: '
+                ));             
+
+                await categoryController.removeCategoryFromBook(bookId, categoryId)
+
+                console.log('\nCategoria removida do livro com sucesso.');
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
+            break;
+
+        case '8':
+            try {
+
+                const books = await bookController.listBooks();
+                console.log('Livros cadastrados');
+                console.table(books);  
+
+                const bookId = Number(await rl.question(
+                    'Informe o ID do livro: '
+                ));             
+
+                const categories = await categoryController.listCategoriesByBook(bookId);
+
+                if (!categories.length) {
+                    console.log(
+                        '\nNenhuma categoria encontrada.'
+                    );
+                    break;
+                }
+                console.table(categories);
 
             } catch(error) {
                 if (error instanceof Error) {
