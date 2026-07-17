@@ -1,3 +1,5 @@
+import { clientController, loanController, reportController } from "../config/dependencies.js";
+import type { Loan } from "../models/loan.js";
 import { rl } from "../utils/readline-util.js";
 
 export async function showLoanMenu(): Promise<void> {
@@ -26,22 +28,178 @@ export async function showLoanMenu(): Promise<void> {
 
     switch (option) {
         case '1':
-            console.log('Cadastrar');
+            try {
+
+                const books = await reportController.listAvailableBooks();
+                console.log('Livros disponíveis');
+                console.table(books);
+                const bookId = Number(await rl.question(
+                    'Informe o ID do livro: '
+                ));
+
+                const clients = await clientController.listClients();
+                console.log('Clientes cadastrados');
+                console.table(clients);
+
+                const clientId = Number(await rl.question(
+                    'Informe o ID do cliente: '
+                ));
+                
+                await loanController.createLoan({
+                    bookId, clientId
+                } as Loan);
+                console.log('\nEmpréstimo realizado com sucesso.')
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
         case '2':
-            console.log('Listar');
+            try {
+
+                const loans = await loanController.listLoans();
+                console.table(loans);
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+            
         case '3':
-            console.log('Buscar empréstimo');
+            try {
+
+                const id = Number(
+                    await rl.question(
+                        'Informe o ID do Empréstimo: '
+                    )
+                );
+
+                const loan = await loanController.findLoanById(id);
+                if (!loan) {
+                    console.log(
+                        '\nEmpréstimo não encontrado.');
+                        break;
+                }
+                console.log(`
+ID: ${loan.id}
+ID do Livro: ${loan.bookId}
+ID do Cliente: ${loan.clientId}
+Data para devolução: ${loan.dueDate}
+Devolvido em: ${loan.returnDate}
+Situação: ${loan.status}
+`)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
         case '4':
-            console.log('Buscar empréstimos por Cliente');
+            try {
+                const clients = await clientController.listClients();
+                console.log('Clientes cadastrados');
+                console.table(clients);
+
+                const clientId = Number(
+                    await rl.question(
+                        'Informe o ID do cliente: '
+                    )
+                );
+
+                const loans = await loanController.findLoanByClientId(clientId);
+                if (loans.length === 0) {
+                    console.log(
+                        '\nEmpréstimos não encontrados.');
+                        break;
+                }
+                console.table(loans)
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
+            
         case '5':
-            console.log('Buscar empréstimos ativos');
+            try {
+                const clients = await clientController.listClients();
+                console.log('Clientes cadastrados');
+                console.table(clients);
+
+                const clientId = Number(
+                    await rl.question(
+                        'Informe o ID do cliente: '
+                    )
+                );
+
+                const loans = await loanController.findActiveLoansByClientId(clientId);
+                if (loans.length === 0) {
+                    console.log(
+                        '\nEmpréstimos não encontrados.');
+                        break;
+                }
+                console.table(loans);
+                
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
+
+            
         case '6':
-            console.log('Devolver');
+            try {
+
+                const cpf = 
+                    await rl.question(
+                        'Informe o CPF do cliente: '
+                    );
+                const client = await clientController.findClientByCpf(cpf);
+                if (!client) {
+                    console.log(
+                        '\nCliente não encontrado.');
+                        break;
+                }
+                const clientId = client.id
+                const clientLoans = await loanController.findActiveLoansByClientId(clientId);
+                if (!clientLoans.length) {
+                    console.log(
+                        '\nNão foram encontrados empréstimos ativos.');
+                        break;
+                }
+                
+                console.table(clientLoans);
+                const loanId = Number(
+                    await rl.question(
+                        'Informe o ID do empréstimo: '
+                    )
+                );
+                await loanController.returnLoan(loanId);
+                console.log(
+                    '\nEmpréstimo devolvido com sucesso.'
+                );
+
+            } catch(error) {
+                if (error instanceof Error) {
+                    console.error(
+                        `\nErro: ${error.message}`);
+                }
+            }
             break;
 
         case '0':
@@ -55,9 +213,6 @@ export async function showLoanMenu(): Promise<void> {
         await rl.question(
             '\nPressione ENTER para continuar...'
         )
-
     }
     }  
-
-
 }
