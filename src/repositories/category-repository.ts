@@ -73,6 +73,31 @@ export class CategoryRepository {
         throw new Error ('Uknown error while finding category.');
     }
 }
+    public async findCategoryByName (name: string): Promise<Category | null> {
+    try {
+        const query = `
+        SELECT 
+        id,
+        name,
+        description,
+        created_at AS "createdAt",
+        updated_at AS "updatedAt" FROM categories 
+        WHERE LOWER(name) = LOWER($1);
+        `;
+        const result = await pool.query(query, [name]);
+        if (result.rows.length === 0) {
+            return null;
+        }
+        return result.rows[0] as Category;
+
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error('Error finding  category by name:', error);
+            throw error;
+        }
+        throw new Error ('Uknown error while finding category by name.');
+    }
+}
     public async updateCategory (category: Category): Promise<void> {
     try {
         const query = `

@@ -97,6 +97,35 @@ export class PublisherRepository {
     }
 }
 
+    public async findPublisherByName (name: string): Promise<Publisher | null> {
+        try {
+            const query = `
+            SELECT id, 
+            name,
+            city,
+            email,
+            phone,
+            website,
+            created_at AS "createdAt",
+            updated_at AS "updatedAt"             
+            FROM publishers WHERE LOWER(name) = LOWER($1);
+            `;
+            const result= await pool.query(query, [name]);
+            if (result.rows.length === 0) {
+                return null;
+            }
+            return result.rows[0] as Publisher;
+
+        } catch (error) {
+            if (error instanceof Error) {
+                console.error('Error finding publisher by name:', error);
+                throw error;
+
+        }
+        throw new Error ('Unknown error while finding publisher.');
+
+    }
+}
 
     public async updatePublisher (publisher: Publisher): Promise<void> {
         try {

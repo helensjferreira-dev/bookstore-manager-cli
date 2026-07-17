@@ -20,7 +20,14 @@ export class AuthorService {
 
             if (!author.nationality.trim()) {
                 throw new Error('Author nationality is required.');
-}
+            }
+            const existingAuthor = await this.authorRepository.findAuthorByName(author.name);
+            if (existingAuthor) {
+                throw new Error(
+                    'Author already exists.'
+                );
+            }
+
             await this.authorRepository.createAuthor(author);
         } catch (error) {
             if (error instanceof Error) {
@@ -73,6 +80,12 @@ export class AuthorService {
 
             if (!author.nationality.trim()) {
                 throw new Error('Author nationality is required.');
+            }
+            const existingAuthorName = await this.authorRepository.findAuthorByName(author.name);
+            if (existingAuthorName && existingAuthorName.id !== author.id) {
+                throw new Error(
+                    'Author already exists.'
+                )
             }
             const existingAuthor = await this.authorRepository.findAuthorById(author.id)
             if (!existingAuthor) {

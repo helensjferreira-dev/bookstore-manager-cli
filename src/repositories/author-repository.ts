@@ -77,6 +77,32 @@ export class AuthorRepository {
             throw new Error ('Unknown error while finding author.');
         }
     }
+    public async findAuthorByName(name: string): Promise<Author | null> {
+        try {
+            const query = `
+            SELECT 
+            id, 
+            name,
+            nationality,
+            biography,
+            created_at AS "createdAt",
+            updated_at AS "updatedAt" 
+            FROM authors WHERE LOWER(name) = LOWER($1);
+            `;
+            const result = await pool.query(query, [name]);
+            if (result.rows.length === 0) {
+                return null;
+            } 
+            return result.rows[0] as Author;
+
+        } catch (error) {
+            if (error instanceof Error) {
+                console.error('Error finding author by name:', error);
+            }
+            throw new Error ('Unknown error while finding author.');
+        }
+    }
+
     public async updateAuthor(author: Author): Promise<void> {
         try {
             const query = `

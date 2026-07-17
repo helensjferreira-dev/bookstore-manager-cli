@@ -17,6 +17,12 @@ export class PublisherService {
                 if (publisher.name.trim().length < 3) {
                     throw new Error('Publisher name must contain at least 3 characters.');
                 }
+                const existingPublisher = await this.publisherRepository.findPublisherByName(publisher.name);
+                if (existingPublisher) {
+                    throw new Error(
+                        'Publisher already exists.'
+                    )
+                }
                 await this.publisherRepository.createPublisher(publisher);
                 
 
@@ -67,6 +73,12 @@ export class PublisherService {
                 }
                 if (publisher.name.trim().length <3) {
                     throw new Error('Publisher name must contain at least 3 characters.');
+                }
+                const existingPublisherName = await this.publisherRepository.findPublisherByName(publisher.name);
+                if (existingPublisherName && existingPublisherName.id !== publisher.id) {
+                    throw new Error(
+                        'Publisher already exists.'
+                    )
                 }
                 const existingPublisher = await this.publisherRepository.findPublisherById(publisher.id);
                 if (!existingPublisher) {

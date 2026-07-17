@@ -15,6 +15,12 @@ export class CategoryService {
                 if (category.name.trim().length < 3) {
                     throw new Error('Category name must contain at least 3 characters.');
                 }
+                const existingCategory = await this.categoryRepository.findCategoryByName(category.name);
+                if (existingCategory) {
+                    throw new Error(
+                        'Category already exists.'
+                    );
+                }
                 await this.categoryRepository.createCategory(category);
 
 
@@ -56,31 +62,67 @@ export class CategoryService {
             throw new Error('Unknown error while finding category.');
         }
     }
-    public async updateCategory (category: Category): Promise<void> {
-        try {
-                if (category.id <= 0) {
-                    throw new Error('Invalid category id.');
-                }
-                if (!category.name.trim()) {
-                    throw new Error('Category name is required.');
-                    
-                }
-                if (category.name.trim().length <3) {
-                    throw new Error('Category name must contain at least 3 characters.');
-                }
-                const existingCategory = await this.categoryRepository.findCategoryById(category.id);
-                if (!existingCategory) {
-                    throw new Error('Category not found.');
+    public async updateCategory(
+        category: Category
+    ): Promise<void> {
 
-                }
-                await this.categoryRepository.updateCategory(category);
+        try {
+
+            if (category.id <= 0) {
+                throw new Error('Invalid category id.');
+            }
+
+            if (!category.name.trim()) {
+                throw new Error(
+                    'Category name is required.'
+                );
+            }
+
+            if (category.name.trim().length < 3) {
+                throw new Error(
+                    'Category name must contain at least 3 characters.'
+                );
+            }
+
+            const existingCategoryName =
+                await this.categoryRepository
+                    .findCategoryByName(category.name);
+
+            if (
+                existingCategoryName &&
+                existingCategoryName.id !== category.id
+            ) {
+                throw new Error(
+                    'Category already exists.'
+                );
+            }
+
+            const existingCategory =
+                await this.categoryRepository
+                    .findCategoryById(category.id);
+
+            if (!existingCategory) {
+                throw new Error(
+                    'Category not found.'
+                );
+            }
+
+            await this.categoryRepository
+                .updateCategory(category);
 
         } catch (error) {
+
             if (error instanceof Error) {
-                console.error('Error updating category:', error);
+                console.error(
+                    'Error updating category:',
+                    error
+                );
                 throw error;
             }
-            throw new Error('Unknown error while updating category.');
+
+            throw new Error(
+                'Unknown error while updating category.'
+            );
         }
     }
     public async deleteCategory (id: number): Promise<void> {
