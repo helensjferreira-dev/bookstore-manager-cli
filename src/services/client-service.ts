@@ -19,8 +19,10 @@ export class ClientService {
                 if (client.name.trim().length < 3) {
                     throw new Error('Client name must contain at least 3 characters.');
                 }
-                if (client.cpf.trim().length !== 11) {
-                    throw new Error('CPF must contain exactly 11 characters.');
+                const cpfRegex =
+    /^\d{11}$/;
+                if (!cpfRegex.test(client.cpf.trim())) {
+                    throw new Error('Invalid CPF format.');
                 }
                 const existingCpfClient = await this.clientRepository.findClientByCpf(client.cpf);
                 if (existingCpfClient) {
@@ -30,8 +32,12 @@ export class ClientService {
                     throw new Error('Client email is required.');                    
                 }
 
-                if (client.email.trim().length < 7) {
-                    throw new Error('Client email must contain at least 7 characters.');
+                const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(client.email.trim())) {
+                    throw new Error(
+                        'Invalid email format.'
+                    );
                 }
                 const existingEmailClient =
     await this.clientRepository
@@ -47,8 +53,13 @@ export class ClientService {
         'Client phone is required.'
     );
 }
-                if (client.phone.trim().length < 11) {
-                    throw new Error('Client phone must contain at least 11 characters.');
+                const phoneRegex =
+    /^\d{10,11}$/;
+
+                if (!phoneRegex.test(client.phone.trim())) {
+                    throw new Error(
+                        'Invalid phone format.'
+                    );
                 }
                 if (!client.birthDate) {
                     throw new Error('Client birth date is required.');                    
@@ -99,10 +110,13 @@ export class ClientService {
                 if (!email.trim()) {
                     throw new Error('Client email is required.');
                 }
-                if (email.trim().length < 7) {
-                    throw new Error('Client email must contain at least 7 characters.');
+                const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.trim())) {
+                    throw new Error(
+                        'Invalid email format.'
+                    );
                 }
-
                 return await this.clientRepository.findClientByEmail(email);
 
         } catch (error) {
@@ -118,8 +132,10 @@ export class ClientService {
                 if (!cpf.trim()) {
                     throw new Error('Client cpf is required.');
                 }
-                if (cpf.trim().length !== 11) {
-                    throw new Error('Client cpf must contain exactly 11 characters.');
+                const cpfRegex =
+    /^\d{11}$/;
+                if (!cpfRegex.test(cpf.trim())) {
+                    throw new Error('Invalid CPF format.');
                 }
 
                 return await this.clientRepository.findClientByCpf(cpf);
@@ -151,8 +167,10 @@ export class ClientService {
                 if (client.name.trim().length < 3) {
                     throw new Error('Client name must contain at least 3 characters.');
                 }
-                if (client.cpf.trim().length !== 11) {
-                    throw new Error('CPF must contain exactly 11 characters.');
+                const cpfRegex =
+    /^\d{11}$/;
+                if (!cpfRegex.test(client.cpf.trim())) {
+                    throw new Error('Invalid CPF format.');
                 }
                 const existingCpfClient =
                 await this.clientRepository.findClientByCpf(client.cpf);
@@ -166,8 +184,12 @@ export class ClientService {
                     throw new Error('Client email is required.');                    
                 }
 
-                if (client.email.trim().length < 7) {
-                    throw new Error('Client email must contain at least 7 characters.');
+                const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(client.email.trim())) {
+                    throw new Error(
+                        'Invalid email format.'
+                    );
                 }
 const existingEmailClient =
     await this.clientRepository
@@ -186,8 +208,13 @@ const existingEmailClient =
         'Client phone is required.'
     );
 }
-                if (client.phone.trim().length < 11) {
-                    throw new Error('Client phone must contain at least 11 characters.');
+                const phoneRegex =
+    /^\d{10,11}$/;
+
+                if (!phoneRegex.test(client.phone.trim())) {
+                    throw new Error(
+                        'Invalid phone format.'
+                    );
                 }
                 if (!client.birthDate) {
                     throw new Error('Client birth date is required.');                    

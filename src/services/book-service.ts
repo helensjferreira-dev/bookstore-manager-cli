@@ -15,13 +15,17 @@ export class BookService {
                     throw new Error('Book title is required.');
                 }
                 if (!book.isbn.trim()) {
-                    throw new Error('Book isbn is required.');                    
+                    throw new Error('Book ISBN is required.');                    
                 }
                 if (book.title.trim().length < 3) {
                     throw new Error('Book title must contain at least 3 characters.');
                 }
-                if (book.isbn.trim().length < 10) {
-                    throw new Error('ISBN must contain at least 10 characters.');
+                const isbnRegex =
+    /^(?:\d{10}|\d{13})$/;
+                if (!isbnRegex.test(book.isbn.trim())) {
+                    throw new Error(
+                        'Invalid ISBN format.'
+                    );
                 }
                 const existingBook = await this.bookRepository.findBookByIsbn(book.isbn);
                 if (existingBook) {
@@ -128,8 +132,18 @@ export class BookService {
                 if (book.title.trim().length <3) {
                     throw new Error('Book title must contain at least 3 characters.');
                 }
-                if (book.isbn.trim().length < 10) {
-                    throw new Error('ISBN must contain at least 10 characters.');
+                if (!book.isbn.trim()) {
+
+                    throw new Error(
+                        'Book ISBN is required.'
+                    );
+                }
+                const isbnRegex =
+                    /^(?:\d{10}|\d{13})$/;
+                if (!isbnRegex.test(book.isbn.trim())) {
+                    throw new Error(
+                        'Invalid ISBN format.'
+                    );
                 }
                 const existingBook = await this.bookRepository.findBookByIsbn(book.isbn);
                 if (existingBook && existingBook.id !== book.id) {
@@ -155,13 +169,13 @@ export class BookService {
                 if (book.publisherId <= 0) {
                     throw new Error('Invalid publisher id.');
                 }
-                // Falta verificar se id author existe e se id publisher
                 const author =
-    await this.authorRepository
-        .findAuthorById(book.authorId);
-        if (!author) {
-            throw new Error('Author not found.');
-}
+
+                await this.authorRepository
+                    .findAuthorById(book.authorId);
+                    if (!author) {
+                        throw new Error('Author not found.');
+            }
                 const publisher =
                     await this.publisherRepository
                         .findPublisherById(book.publisherId);

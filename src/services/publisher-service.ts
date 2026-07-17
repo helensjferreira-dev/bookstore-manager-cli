@@ -23,6 +23,21 @@ export class PublisherService {
                         'Publisher already exists.'
                     )
                 }
+                const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (publisher.email?.trim() && !emailRegex.test(publisher.email.trim())) {
+                    throw new Error(
+                        'Invalid email format.'
+                    );
+                }
+                const websiteRegex =
+    /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i;
+                if (publisher.website?.trim() && !websiteRegex.test(publisher.website.trim())) {
+                    throw new Error(
+                        'Invalid website format.'
+                    );
+                }
+
                 await this.publisherRepository.createPublisher(publisher);
                 
 
@@ -80,10 +95,28 @@ export class PublisherService {
                         'Publisher already exists.'
                     )
                 }
+        
                 const existingPublisher = await this.publisherRepository.findPublisherById(publisher.id);
                 if (!existingPublisher) {
                     throw new Error('Publisher not found.');
 
+                }
+                const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (publisher.email?.trim() && !emailRegex.test(publisher.email.trim())) {
+                    throw new Error(
+                        'Invalid email format.'
+                    );
+                }
+                const websiteRegex =
+    /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/i;
+
+                if (
+                    publisher.website.trim() &&
+                    !websiteRegex.test(publisher.website.trim())
+                ) {
+                    throw new Error('Invalid website format.'
+                    );
                 }
                 await this.publisherRepository.updatePublisher(publisher);                
 
