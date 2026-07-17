@@ -1,6 +1,7 @@
 import { bookController, categoryController } from "../config/dependencies.js";
 import type { Category } from "../models/category.js";
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showCategoryMenu(): Promise<void> {
     let option = '';
@@ -33,10 +34,10 @@ export async function showCategoryMenu(): Promise<void> {
         case '1':
             try {
                 
-                const name = await rl.question(
+                const name = await askInput(
                 'Nome da categoria: '
                 );
-                const description = await rl.question(
+                const description = await askInput(
                     'Descrição: '
                 );
 
@@ -46,6 +47,11 @@ export async function showCategoryMenu(): Promise<void> {
                 console.log('\nCategoria cadastrada com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -60,6 +66,11 @@ export async function showCategoryMenu(): Promise<void> {
                 console.table(categories);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -71,7 +82,7 @@ export async function showCategoryMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da categoria: '
                     )
                 );
@@ -89,6 +100,11 @@ Descrição: ${category.description}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -100,7 +116,7 @@ Descrição: ${category.description}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da categoria: '
                     )
                 );
@@ -112,8 +128,8 @@ Descrição: ${category.description}
                         break;
                 }
 
-                const name = await rl.question('Novo nome: ');
-                const description = await rl.question(
+                const name = await askInput('Novo nome: ');
+                const description = await askInput(
                     'Nova descrição: '
                 );
 
@@ -122,6 +138,11 @@ Descrição: ${category.description}
                 console.log('\nCategoria atualizada com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -133,7 +154,7 @@ Descrição: ${category.description}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da categoria: '
                     )
                 );
@@ -148,6 +169,11 @@ Descrição: ${category.description}
                 console.log('\nCategoria removida com sucesso.')
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -162,13 +188,13 @@ Descrição: ${category.description}
                 console.log('Categorias disponíveis');                
                 console.table(categories);
 
-                const categoryId = Number(await rl.question(
+                const categoryId = Number(await askInput(
                     'Informe o ID da categoria: '
                 ));
                 const books = await bookController.listBooks();
                 console.log('Livros cadastrados');
                 console.table(books);                
-                const bookId = Number(await rl.question(
+                const bookId = Number(await askInput(
                     'Informe o ID do livro: '
                 ));             
 
@@ -177,6 +203,11 @@ Descrição: ${category.description}
                 console.log('\nCategoria associada ao livro com sucesso.');
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -191,13 +222,13 @@ Descrição: ${category.description}
                 console.log('Categorias disponíveis');                
                 console.table(categories);
 
-                const categoryId = Number(await rl.question(
+                const categoryId = Number(await askInput(
                     'Informe o ID da categoria: '
                 ));
                 const books = await bookController.listBooks();
                 console.log('Livros cadastrados');
                 console.table(books);                
-                const bookId = Number(await rl.question(
+                const bookId = Number(await askInput(
                     'Informe o ID do livro: '
                 ));             
 
@@ -206,6 +237,11 @@ Descrição: ${category.description}
                 console.log('\nCategoria removida do livro com sucesso.');
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -220,7 +256,7 @@ Descrição: ${category.description}
                 console.log('Livros cadastrados');
                 console.table(books);  
 
-                const bookId = Number(await rl.question(
+                const bookId = Number(await askInput(
                     'Informe o ID do livro: '
                 ));             
 
@@ -235,6 +271,11 @@ Descrição: ${category.description}
                 console.table(categories);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);

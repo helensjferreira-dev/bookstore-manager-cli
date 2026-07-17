@@ -1,6 +1,7 @@
 import { clientController, loanController, reportController } from "../config/dependencies.js";
 import type { Loan } from "../models/loan.js";
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showLoanMenu(): Promise<void> {
     let option = '';
@@ -33,7 +34,7 @@ export async function showLoanMenu(): Promise<void> {
                 const books = await reportController.listAvailableBooks();
                 console.log('Livros disponíveis');
                 console.table(books);
-                const bookId = Number(await rl.question(
+                const bookId = Number(await askInput(
                     'Informe o ID do livro: '
                 ));
 
@@ -41,7 +42,7 @@ export async function showLoanMenu(): Promise<void> {
                 console.log('Clientes cadastrados');
                 console.table(clients);
 
-                const clientId = Number(await rl.question(
+                const clientId = Number(await askInput(
                     'Informe o ID do cliente: '
                 ));
                 
@@ -51,6 +52,11 @@ export async function showLoanMenu(): Promise<void> {
                 console.log('\nEmpréstimo realizado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -65,6 +71,11 @@ export async function showLoanMenu(): Promise<void> {
                 console.table(loans);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -76,7 +87,7 @@ export async function showLoanMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do Empréstimo: '
                     )
                 );
@@ -97,6 +108,11 @@ Situação: ${loan.status}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -111,7 +127,7 @@ Situação: ${loan.status}
                 console.table(clients);
 
                 const clientId = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do cliente: '
                     )
                 );
@@ -125,6 +141,11 @@ Situação: ${loan.status}
                 console.table(loans)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -140,7 +161,7 @@ Situação: ${loan.status}
                 console.table(clients);
 
                 const clientId = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do cliente: '
                     )
                 );
@@ -154,6 +175,11 @@ Situação: ${loan.status}
                 console.table(loans);
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -166,7 +192,7 @@ Situação: ${loan.status}
             try {
 
                 const cpf = 
-                    await rl.question(
+                    await askInput(
                         'Informe o CPF do cliente: '
                     );
                 const client = await clientController.findClientByCpf(cpf);
@@ -175,7 +201,7 @@ Situação: ${loan.status}
                         '\nCliente não encontrado.');
                         break;
                 }
-                const clientId = client.id
+                const clientId = client.id;
                 const clientLoans = await loanController.findActiveLoansByClientId(clientId);
                 if (!clientLoans.length) {
                     console.log(
@@ -185,7 +211,7 @@ Situação: ${loan.status}
                 
                 console.table(clientLoans);
                 const loanId = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do empréstimo: '
                     )
                 );
@@ -195,6 +221,11 @@ Situação: ${loan.status}
                 );
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);

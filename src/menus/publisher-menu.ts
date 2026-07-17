@@ -1,6 +1,7 @@
 import { publisherController } from "../config/dependencies.js";
 import type { Publisher } from "../models/publisher.js";
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showPublisherMenu(): Promise<void> {
     let option = '';
@@ -29,19 +30,19 @@ export async function showPublisherMenu(): Promise<void> {
         case '1':
             try {
                 
-                const name = await rl.question(
+                const name = await askInput(
                 'Nome da editora: '
                 );
-                const city = await rl.question(
+                const city = await askInput(
                     'Cidade: '
                 );
-                const email = await rl.question(
+                const email = await askInput(
                     'E-mail: '
                 );
-                const phone = await rl.question(
+                const phone = await askInput(
                     'Telefone: '
                 );
-                const website = await rl.question(
+                const website = await askInput(
                     'Site: '
                 );
 
@@ -51,6 +52,11 @@ export async function showPublisherMenu(): Promise<void> {
                 console.log('\nEditora cadastrada com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -65,6 +71,11 @@ export async function showPublisherMenu(): Promise<void> {
                 console.table(publishers);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -76,7 +87,7 @@ export async function showPublisherMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da editora: '
                     )
                 );
@@ -97,6 +108,11 @@ Site: ${publisher.website}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -108,7 +124,7 @@ Site: ${publisher.website}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da editora: '
                     )
                 );
@@ -120,17 +136,17 @@ Site: ${publisher.website}
                         break;
                 }
 
-                const name = await rl.question('Novo nome: ');
-                const city = await rl.question(
+                const name = await askInput('Novo nome: ');
+                const city = await askInput(
                     'Nova cidade: '
                 );
-                const email = await rl.question(
+                const email = await askInput(
                     'Novo e-mail: '
                 );
-                const phone = await rl.question(
+                const phone = await askInput(
                     'Novo telefone: '
                 );
-                const website = await rl.question(
+                const website = await askInput(
                     'Novo site: '
                 );
 
@@ -139,6 +155,11 @@ Site: ${publisher.website}
                 console.log('\nEditora atualizada com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -150,7 +171,7 @@ Site: ${publisher.website}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID da editora: '
                     )
                 );
@@ -165,6 +186,11 @@ Site: ${publisher.website}
                 console.log('\nEditora removida com sucesso.')
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);

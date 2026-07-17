@@ -1,6 +1,7 @@
 import { authorController } from "../config/dependencies.js";
 import type { Author } from "../models/author.js";
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showAuthorMenu(): Promise<void> {
     let option = '';
@@ -29,10 +30,10 @@ export async function showAuthorMenu(): Promise<void> {
         case '1':
             try {
                 
-                const name = await rl.question(
+                const name = await askInput(
                 'Nome do autor: '
                 );
-                const nationality = await rl.question(
+                const nationality = await askInput(
                     'Nacionalidade: '
                 );
 
@@ -42,6 +43,11 @@ export async function showAuthorMenu(): Promise<void> {
                 console.log('\nAutor cadastrado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -56,6 +62,11 @@ export async function showAuthorMenu(): Promise<void> {
                 console.table(authors);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+                               
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -67,7 +78,7 @@ export async function showAuthorMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do autor: '
                     )
                 );
@@ -85,6 +96,11 @@ Nacionalidade: ${author.nationality}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+                               
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -96,7 +112,7 @@ Nacionalidade: ${author.nationality}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do autor: '
                     )
                 );
@@ -108,8 +124,8 @@ Nacionalidade: ${author.nationality}
                         break;
                 }
 
-                const name = await rl.question('Novo nome: ');
-                const nationality = await rl.question(
+                const name = await askInput('Novo nome: ');
+                const nationality = await askInput(
                     'Nova nacionalidade: '
                 );
 
@@ -118,6 +134,11 @@ Nacionalidade: ${author.nationality}
                 console.log('\nAutor atualizado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+                               
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -129,7 +150,7 @@ Nacionalidade: ${author.nationality}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do autor: '
                     )
                 );
@@ -144,6 +165,11 @@ Nacionalidade: ${author.nationality}
                 console.log('\nAutor removido com sucesso.')
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+                               
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);

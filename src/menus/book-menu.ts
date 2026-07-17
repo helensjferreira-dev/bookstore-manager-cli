@@ -1,6 +1,7 @@
 import { authorController, bookController, publisherController } from "../config/dependencies.js";
 import type { Book } from "../models/book.js";
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showBookMenu(): Promise<void> {
     let option = '';
@@ -29,31 +30,31 @@ export async function showBookMenu(): Promise<void> {
         case '1':
             try {
                 
-                const title = await rl.question(
+                const title = await askInput(
                 'Título do Livro: '
                 );
-                const isbn = await rl.question(
+                const isbn = await askInput(
                     'Código ISBN: '
                 );
-                const publicationYear = Number(await rl.question(
+                const publicationYear = Number(await askInput(
                     'Ano de publicação: '
                 ));
-                const totalQuantity = Number(await rl.question(
+                const totalQuantity = Number(await askInput(
                     'Quantidade total: '
                 ));
-                const availableQuantity = Number(await rl.question(
+                const availableQuantity = Number(await askInput(
                     'Quantidade disponível: '
                 ));
                 const authors = await authorController.listAuthors();
                 console.log('Autores disponíveis');
                 console.table(authors);
-                const authorId = Number(await rl.question(
+                const authorId = Number(await askInput(
                     'Informe o ID do Autor: '
                 ));
                 const publishers = await publisherController.listPublishers();
                 console.log('Editoras disponíveis');
                 console.table(publishers);
-                const publisherId = Number(await rl.question(
+                const publisherId = Number(await askInput(
                     'Informe o ID da Editora: '
                 ));
 
@@ -63,6 +64,11 @@ export async function showBookMenu(): Promise<void> {
                 console.log('\nLivro cadastrado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -77,6 +83,11 @@ export async function showBookMenu(): Promise<void> {
                 console.table(books);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -88,7 +99,7 @@ export async function showBookMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do livro: '
                     )
                 );
@@ -111,6 +122,11 @@ ID da Editora: ${book.publisherId}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -122,7 +138,7 @@ ID da Editora: ${book.publisherId}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do livro: '
                     )
                 );
@@ -134,31 +150,31 @@ ID da Editora: ${book.publisherId}
                         break;
                 }
 
-                const title = await rl.question('Novo título: ');
-                const isbn = await rl.question(
+                const title = await askInput('Novo título: ');
+                const isbn = await askInput(
                     'Novo ISBN: '
                 );
-                const publicationYear = Number(await rl.question(
+                const publicationYear = Number(await askInput(
                     'Novo ano de publicação: '
                 ));
-                const totalQuantity = Number(await rl.question(
+                const totalQuantity = Number(await askInput(
                     'Nova quantidade total: '
                 ));
-                const availableQuantity = Number(await rl.question(
+                const availableQuantity = Number(await askInput(
                     'Nova quantidade disponível: '
                 ));
                 const authors = await authorController.listAuthors();
                 console.log('Autores disponíveis');
                 console.table(authors);
 
-                const authorId = Number(await rl.question(
+                const authorId = Number(await askInput(
                     'Informe o ID do Autor: '
                 ));
                 const publishers = await publisherController.listPublishers();
                 console.log('Editoras disponíveis');
                 console.table(publishers);
 
-                const publisherId = Number(await rl.question(
+                const publisherId = Number(await askInput(
                     'Informe o ID da editora: '
                 ));
 
@@ -167,6 +183,11 @@ ID da Editora: ${book.publisherId}
                 console.log('\nLivro atualizado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -178,7 +199,7 @@ ID da Editora: ${book.publisherId}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do livro: '
                     )
                 );
@@ -193,6 +214,11 @@ ID da Editora: ${book.publisherId}
                 console.log('\nLivro removido com sucesso.')
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);

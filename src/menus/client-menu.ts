@@ -1,6 +1,7 @@
 import { clientController } from "../config/dependencies.js";
 import type { Client } from "../models/client.js"; 
 import { rl } from "../utils/readline-util.js";
+import { askInput, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showClientMenu(): Promise<void> {
     let option = '';
@@ -13,7 +14,7 @@ export async function showClientMenu(): Promise<void> {
 ==================================
 
 1 - Cadastrar Cliente
-2 - Listar Cliente
+2 - Listar Clientes
 3 - Buscar Cliente por ID
 4 - Buscar Cliente por CPF
 5 - Atualizar Cliente
@@ -30,19 +31,19 @@ export async function showClientMenu(): Promise<void> {
         case '1':
             try {
                 
-                const name = await rl.question(
+                const name = await askInput(
                 'Informe o nome do cliente: '
                 );
-                const cpf = await rl.question(
+                const cpf = await askInput(
                     'Informe o CPF: '
                 );
-                const email = await rl.question(
+                const email = await askInput(
                     'Informe o e-mail: '
                 );
-                const phone = await rl.question(
+                const phone = await askInput(
                     'Informe o telefone: '
                 );
-                const birthDate = new Date(await rl.question(
+                const birthDate = new Date(await askInput(
                     'Informe a data de nascimento: '
                 ));
 
@@ -52,6 +53,11 @@ export async function showClientMenu(): Promise<void> {
                 console.log('\nCliente cadastrado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -66,6 +72,11 @@ export async function showClientMenu(): Promise<void> {
                 console.table(clients);
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -77,7 +88,7 @@ export async function showClientMenu(): Promise<void> {
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do cliente: '
                     )
                 );
@@ -98,6 +109,11 @@ Data de Nascimento: ${client.birthDate}
 `)
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -108,7 +124,7 @@ Data de Nascimento: ${client.birthDate}
         case '4':
             try {
 
-                const cpf =                    await rl.question(
+                const cpf = await askInput(
                         'Informe o CPF do cliente: '
                 );
 
@@ -129,17 +145,23 @@ Data de Nascimento: ${client.birthDate}
 
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
                 }
             }
             break;
+
         case '5':
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do cliente: '
                     )
                 );
@@ -151,17 +173,17 @@ Data de Nascimento: ${client.birthDate}
                         break;
                 }
 
-                const name = await rl.question('Novo nome: ');
-                const cpf = await rl.question(
+                const name = await askInput('Novo nome: ');
+                const cpf = await askInput(
                     'Novo CPF: '
                 );
-                const email = await rl.question(
+                const email = await askInput(
                     'Novo e-mail: '
                 );
-                const phone = await rl.question(
+                const phone = await askInput(
                     'Novo telefone: '
                 );
-                const birthDate = new Date(await rl.question(
+                const birthDate = new Date(await askInput(
                     'Nova data de Nascimento: '
                 ));
 
@@ -170,6 +192,11 @@ Data de Nascimento: ${client.birthDate}
                 console.log('\nCliente atualizado com sucesso.')
                 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
@@ -181,7 +208,7 @@ Data de Nascimento: ${client.birthDate}
             try {
 
                 const id = Number(
-                    await rl.question(
+                    await askInput(
                         'Informe o ID do cliente: '
                     )
                 );
@@ -196,6 +223,11 @@ Data de Nascimento: ${client.birthDate}
                 console.log('\nCliente removido com sucesso.')
 
             } catch(error) {
+                if (error instanceof OperationCancelledError) {
+                    console.log('\nOperação cancelada.');
+                    break;
+                } 
+
                 if (error instanceof Error) {
                     console.error(
                         `\nErro: ${error.message}`);
