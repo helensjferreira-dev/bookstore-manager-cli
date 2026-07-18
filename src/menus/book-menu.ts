@@ -1,7 +1,7 @@
 import { authorController, bookController, publisherController } from "../config/dependencies.js";
 import type { Book } from "../models/book.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askYear, askPositiveInteger,  OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showBookMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showBookMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  LIVROS
-==================================
+========================================
+          MENU DE LIVROS
+========================================
 
 1 - Cadastrar Livro
 2 - Listar Livros
@@ -36,42 +36,52 @@ export async function showBookMenu(): Promise<void> {
                 const isbn = await askInput(
                     'Código ISBN: '
                 );
-                const publicationYear = Number(await askInput(
+                const publicationYear = await askYear(
                     'Ano de publicação: '
-                ));
-                const totalQuantity = Number(await askInput(
+                );
+                const totalQuantity = await askPositiveInteger(
                     'Quantidade total: '
-                ));
-                const availableQuantity = Number(await askInput(
+                );
+                const availableQuantity = await askPositiveInteger(
                     'Quantidade disponível: '
-                ));
+                );
                 const authors = await authorController.listAuthors();
-                console.log('Autores disponíveis');
+                if (authors.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum autor cadastrado.'
+                    );
+                    break;
+                }
+                console.log('\n📚 Autores disponíveis:');
                 console.table(authors);
-                const authorId = Number(await askInput(
+                const authorId = await askPositiveInteger(
                     'Informe o ID do Autor: '
-                ));
+                );
                 const publishers = await publisherController.listPublishers();
-                console.log('Editoras disponíveis');
+                if (publishers.length === 0) {
+                console.log('\n⚠️ Nenhuma editora cadastrada.');
+                break;
+            }
+                console.log('\n🏢 Editoras disponíveis:');
                 console.table(publishers);
-                const publisherId = Number(await askInput(
+                const publisherId = await askPositiveInteger(
                     'Informe o ID da Editora: '
-                ));
+                );
 
                 await bookController.createBook({
                     title, isbn, publicationYear, totalQuantity, availableQuantity, authorId, publisherId
                 } as Book);
-                console.log('\nLivro cadastrado com sucesso.')
+                console.log('\n✅ Livro cadastrado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -80,17 +90,23 @@ export async function showBookMenu(): Promise<void> {
             try {
 
                 const books = await bookController.listBooks();
+                if (books.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum livro cadastrado.'
+                    );
+                    break;
+                }
                 console.table(books);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -98,19 +114,22 @@ export async function showBookMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id =
+                    await askPositiveInteger(
                         'Informe o ID do livro: '
-                    )
                 );
 
                 const book = await bookController.findBookById(id);
                 if (!book) {
                     console.log(
-                        '\nLivro não encontrado.');
+                        '\n⚠️ Livro não encontrado.');
                         break;
                 }
                 console.log(`
+========================================
+           DADOS DO LIVRO
+========================================
+
 ID: ${book.id}
 Título: ${book.title}
 ISBN: ${book.isbn}
@@ -119,17 +138,19 @@ Quantidade total: ${book.totalQuantity}
 Quantidade disponível: ${book.availableQuantity}
 ID do Autor: ${book.authorId}
 ID da Editora: ${book.publisherId}
+
+========================================
 `)
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -137,16 +158,15 @@ ID da Editora: ${book.publisherId}
         case '4':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = 
+                    await askPositiveInteger(
                         'Informe o ID do livro: '
-                    )
                 );
 
                 const book = await bookController.findBookById(id);
                 if (!book) {
                     console.log(
-                        '\nLivro não encontrado.');
+                        '\n⚠️ Livro não encontrado.');
                         break;
                 }
 
@@ -154,43 +174,53 @@ ID da Editora: ${book.publisherId}
                 const isbn = await askInput(
                     'Novo ISBN: '
                 );
-                const publicationYear = Number(await askInput(
+                const publicationYear = await askYear(
                     'Novo ano de publicação: '
-                ));
-                const totalQuantity = Number(await askInput(
+                );
+                const totalQuantity = await askPositiveInteger(
                     'Nova quantidade total: '
-                ));
-                const availableQuantity = Number(await askInput(
+                );
+                const availableQuantity = await askPositiveInteger(
                     'Nova quantidade disponível: '
-                ));
+                );
                 const authors = await authorController.listAuthors();
-                console.log('Autores disponíveis');
+                if (authors.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum autor cadastrado.'
+                    );
+                    break;
+                }
+                console.log('\n📚 Autores disponíveis:');
                 console.table(authors);
 
-                const authorId = Number(await askInput(
+                const authorId = await askPositiveInteger(
                     'Informe o ID do Autor: '
-                ));
+                );
                 const publishers = await publisherController.listPublishers();
-                console.log('Editoras disponíveis');
+                if (publishers.length === 0) {
+                console.log('\n⚠️ Nenhuma editora cadastrada.');
+                break;
+            }
+                console.log('\n🏢 Editoras disponíveis:');
                 console.table(publishers);
 
-                const publisherId = Number(await askInput(
+                const publisherId = await askPositiveInteger(
                     'Informe o ID da editora: '
-                ));
+                );
 
                 await bookController.updateBook({
                     id, title, isbn, publicationYear, totalQuantity, availableQuantity, authorId, publisherId} as Book);
-                console.log('\nLivro atualizado com sucesso.')
+                console.log('\n✅ Livro atualizado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -198,30 +228,29 @@ ID da Editora: ${book.publisherId}
         case '5':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = 
+                    await askPositiveInteger(
                         'Informe o ID do livro: '
-                    )
                 );
 
                 const book = await bookController.findBookById(id);
                 if (!book) {
                     console.log(
-                        '\nLivro não encontrado.');
+                        '\n⚠️ Livro não encontrado.');
                         break;
                 }
                 await bookController.deleteBook(id);
-                console.log('\nLivro removido com sucesso.')
+                console.log('\n✅ Livro removido com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -230,7 +259,9 @@ ID da Editora: ${book.publisherId}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log(
+                '\n⚠️ Opção inválida. Tente novamente.'
+);
             
     }
     if (option !== '0') {

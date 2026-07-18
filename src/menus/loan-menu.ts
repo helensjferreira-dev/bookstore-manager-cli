@@ -1,7 +1,7 @@
 import { clientController, loanController, reportController } from "../config/dependencies.js";
 import type { Loan } from "../models/loan.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showLoanMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showLoanMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  EMPRÉSTIMOS
-==================================
+========================================
+         MENU DE EMPRÉSTIMOS
+========================================
 
 1 - Cadastrar Empréstimo
 2 - Listar Empréstimos
@@ -21,6 +21,8 @@ export async function showLoanMenu(): Promise<void> {
 6 - Devolver Empréstimo
 
 0 - Voltar ao Menu Principal
+
+========================================
 
             `);
     option = await rl.question(
@@ -32,34 +34,46 @@ export async function showLoanMenu(): Promise<void> {
             try {
 
                 const books = await reportController.listAvailableBooks();
-                console.log('Livros disponíveis');
+                if (books.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum livro cadastrado.'
+                    );
+                    break;
+                }
+                console.log('\n📚 Livros disponíveis:');
                 console.table(books);
-                const bookId = Number(await askInput(
+                const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
-                ));
+                );
 
                 const clients = await clientController.listClients();
-                console.log('Clientes cadastrados');
+                if (clients.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum cliente cadastrado.'
+                    );
+                    break;
+                }
+                console.log('\n👥 Clientes disponíveis:');
                 console.table(clients);
 
-                const clientId = Number(await askInput(
+                const clientId = await askPositiveInteger(
                     'Informe o ID do cliente: '
-                ));
+                );
                 
                 await loanController.createLoan({
                     bookId, clientId
                 } as Loan);
-                console.log('\nEmpréstimo realizado com sucesso.')
+                console.log('\n✅ Empréstimo realizado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -68,17 +82,23 @@ export async function showLoanMenu(): Promise<void> {
             try {
 
                 const loans = await loanController.listLoans();
+                if (loans.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum empréstimo cadastrado.'
+                    );
+                    break;
+                }
                 console.table(loans);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -86,36 +106,40 @@ export async function showLoanMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
-                        'Informe o ID do Empréstimo: '
-                    )
+                const id = await askPositiveInteger(
+                        'Informe o ID do empréstimo: '
                 );
 
                 const loan = await loanController.findLoanById(id);
                 if (!loan) {
                     console.log(
-                        '\nEmpréstimo não encontrado.');
+                        '\n⚠️ Empréstimo não encontrado.');
                         break;
                 }
                 console.log(`
+========================================
+         DADOS DO EMPRÉSTIMO
+========================================
+
 ID: ${loan.id}
 ID do Livro: ${loan.bookId}
 ID do Cliente: ${loan.clientId}
 Data para devolução: ${loan.dueDate}
 Devolvido em: ${loan.returnDate}
 Situação: ${loan.status}
-`)
+
+========================================
+`);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -123,32 +147,35 @@ Situação: ${loan.status}
         case '4':
             try {
                 const clients = await clientController.listClients();
-                console.log('Clientes cadastrados');
+                if (clients.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum cliente cadastrado.');
+                        break;
+                }
+                console.log('\n👥 Clientes disponíveis:');
                 console.table(clients);
 
-                const clientId = Number(
-                    await askInput(
+                const clientId = await askPositiveInteger(
                         'Informe o ID do cliente: '
-                    )
                 );
 
                 const loans = await loanController.findLoanByClientId(clientId);
                 if (loans.length === 0) {
                     console.log(
-                        '\nEmpréstimos não encontrados.');
+                        '\n⚠️ Nenhum empréstimo encontrado.');
                         break;
                 }
-                console.table(loans)
+                console.table(loans);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -157,32 +184,35 @@ Situação: ${loan.status}
         case '5':
             try {
                 const clients = await clientController.listClients();
-                console.log('Clientes cadastrados');
+                if (clients.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum cliente cadastrado.');
+                        break;
+                }
+                console.log('\n👥 Clientes disponíveis:');
                 console.table(clients);
 
-                const clientId = Number(
-                    await askInput(
+                const clientId = await askPositiveInteger(
                         'Informe o ID do cliente: '
-                    )
                 );
 
                 const loans = await loanController.findActiveLoansByClientId(clientId);
                 if (loans.length === 0) {
                     console.log(
-                        '\nEmpréstimos não encontrados.');
+                        '\n⚠️ Nenhum empréstimo encontrado.');
                         break;
                 }
                 console.table(loans);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -198,37 +228,35 @@ Situação: ${loan.status}
                 const client = await clientController.findClientByCpf(cpf);
                 if (!client) {
                     console.log(
-                        '\nCliente não encontrado.');
+                        '\n⚠️ Cliente não encontrado.');
                         break;
                 }
                 const clientId = client.id;
                 const clientLoans = await loanController.findActiveLoansByClientId(clientId);
                 if (!clientLoans.length) {
                     console.log(
-                        '\nNão foram encontrados empréstimos ativos.');
+                        '\n⚠️ Não foram encontrados empréstimos ativos.');
                         break;
                 }
                 
                 console.table(clientLoans);
-                const loanId = Number(
-                    await askInput(
+                const loanId = await askPositiveInteger(
                         'Informe o ID do empréstimo: '
-                    )
                 );
                 await loanController.returnLoan(loanId);
                 console.log(
-                    '\nEmpréstimo devolvido com sucesso.'
+                    '\n✅ Empréstimo devolvido com sucesso.'
                 );
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -237,7 +265,7 @@ Situação: ${loan.status}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.');
             
     }
     if (option !== '0') {

@@ -1,7 +1,7 @@
 import { clientController } from "../config/dependencies.js";
 import type { Client } from "../models/client.js"; 
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger, askDate, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showClientMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showClientMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  CLIENTES
-==================================
+========================================
+         MENU DE CLIENTES
+========================================
 
 1 - Cadastrar Cliente
 2 - Listar Clientes
@@ -22,6 +22,7 @@ export async function showClientMenu(): Promise<void> {
 
 0 - Voltar ao Menu Principal
 
+========================================
             `);
     option = await rl.question(
         'Escolha uma opção: '
@@ -43,24 +44,24 @@ export async function showClientMenu(): Promise<void> {
                 const phone = await askInput(
                     'Informe o telefone: '
                 );
-                const birthDate = new Date(await askInput(
+                const birthDate = await askDate(
                     'Informe a data de nascimento: '
-                ));
+                );
 
                 await clientController.createClient({
                     name, cpf, email, phone, birthDate
                 } as Client);
-                console.log('\nCliente cadastrado com sucesso.')
+                console.log('\n✅ Cliente cadastrado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -69,17 +70,21 @@ export async function showClientMenu(): Promise<void> {
             try {
 
                 const clients = await clientController.listClients();
+                if (clients.length === 0) {
+                    console.log('\n⚠️ Nenhum cliente cadastrado.');
+                    break;
+                }
                 console.table(clients);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -87,19 +92,21 @@ export async function showClientMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID do cliente: '
-                    )
                 );
 
                 const client = await clientController.findClientById(id);
                 if (!client) {
                     console.log(
-                        '\nCliente não encontrado.');
+                        '\n⚠️ Cliente não encontrado.');
                         break;
                 }
                 console.log(`
+========================================
+          DADOS DO CLIENTE
+========================================
+
 ID: ${client.id}
 Nome: ${client.name}
 CPF: ${client.cpf}
@@ -110,13 +117,13 @@ Data de Nascimento: ${client.birthDate}
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -125,34 +132,40 @@ Data de Nascimento: ${client.birthDate}
             try {
 
                 const cpf = await askInput(
-                        'Informe o CPF do cliente: '
+                        'Informe o CPF: '
                 );
 
                 const client = await clientController.findClientByCpf(cpf);
                 if (!client) {
                     console.log(
-                        '\nCliente não encontrado.');
+                        '\n⚠️ Cliente não encontrado.');
                         break;
                 }
                 console.log(`
+========================================
+          DADOS DO CLIENTE
+========================================
+
 ID: ${client.id}
 Nome: ${client.name}
 CPF: ${client.cpf}
 E-mail: ${client.email}
 Telefone: ${client.phone}
 Data de Nascimento: ${client.birthDate}
+
+========================================
 `)
 
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -160,16 +173,14 @@ Data de Nascimento: ${client.birthDate}
         case '5':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID do cliente: '
-                    )
                 );
 
                 const client = await clientController.findClientById(id);
                 if (!client) {
                     console.log(
-                        '\nCliente não encontrado.');
+                        '\n⚠️ Cliente não encontrado.');
                         break;
                 }
 
@@ -183,23 +194,23 @@ Data de Nascimento: ${client.birthDate}
                 const phone = await askInput(
                     'Novo telefone: '
                 );
-                const birthDate = new Date(await askInput(
+                const birthDate = await askDate(
                     'Nova data de Nascimento: '
-                ));
+                );
 
                 await clientController.updateClient({
                     id, name, cpf, email, phone, birthDate} as Client);
-                console.log('\nCliente atualizado com sucesso.')
+                console.log('\n✅ Cliente atualizado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -207,30 +218,28 @@ Data de Nascimento: ${client.birthDate}
         case '6':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID do cliente: '
-                    )
                 );
 
                 const client = await clientController.findClientById(id);
                 if (!client) {
                     console.log(
-                        '\nCliente não encontrado.');
+                        '\n⚠️ Cliente não encontrado.');
                         break;
                 }
                 await clientController.deleteClient(id);
-                console.log('\nCliente removido com sucesso.')
+                console.log('\n✅ Cliente removido com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -239,7 +248,7 @@ Data de Nascimento: ${client.birthDate}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.');
             
     }
     if (option !== '0') {

@@ -1,7 +1,7 @@
 import { authorController } from "../config/dependencies.js";
 import type { Author } from "../models/author.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger,   OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showAuthorMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showAuthorMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  AUTORES
-==================================
+========================================
+          MENU DE AUTORES
+========================================
 
 1 - Cadastrar Autor
 2 - Listar Autores
@@ -20,6 +20,8 @@ export async function showAuthorMenu(): Promise<void> {
 5 - Remover Autor
 
 0 - Voltar ao Menu Principal
+
+========================================
 
             `);
     option = await rl.question(
@@ -40,17 +42,18 @@ export async function showAuthorMenu(): Promise<void> {
                 await authorController.createAuthor({
                     name, nationality
                 } as Author);
-                console.log('\nAutor cadastrado com sucesso.')
+                console.log('\n✅ Autor cadastrado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                `\n❌ ${error.message}`
+            );
                 }
             }
             break;
@@ -59,17 +62,24 @@ export async function showAuthorMenu(): Promise<void> {
             try {
 
                 const authors = await authorController.listAuthors();
+
+                if (authors.length === 0) {
+                    console.log('\n⚠️ Nenhum autor cadastrado.');
+                    break;
+                }
+
                 console.table(authors);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
                                
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                `\n❌ ${error.message}`
+            );
                 }
             }
             break;
@@ -77,33 +87,37 @@ export async function showAuthorMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID do autor: '
-                    )
                 );
 
                 const author = await authorController.findAuthorById(id);
                 if (!author) {
-                    console.log(
-                        '\nAutor não encontrado.');
+                    console.log('\n⚠️ Autor não encontrado.');
                         break;
                 }
                 console.log(`
+========================================
+         DADOS DO AUTOR
+========================================
+
 ID: ${author.id}
 Nome: ${author.name}
 Nacionalidade: ${author.nationality}
+
+========================================
 `)
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
                                
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                `\n❌ ${error.message}`
+            );
                 }
             }
             break;
@@ -111,17 +125,14 @@ Nacionalidade: ${author.nationality}
         case '4':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id =    await askPositiveInteger(
                         'Informe o ID do autor: '
-                    )
                 );
 
                 const author = await authorController.findAuthorById(id);
                 if (!author) {
-                    console.log(
-                        '\nAutor não encontrado.');
-                        break;
+                    console.log('\n⚠️ Autor não encontrado.');
+                    break;
                 }
 
                 const name = await askInput('Novo nome: ');
@@ -131,17 +142,18 @@ Nacionalidade: ${author.nationality}
 
                 await authorController.updateAuthor({
                     id, name, nationality} as Author);
-                console.log('\nAutor atualizado com sucesso.')
+                console.log('\n✅ Autor atualizado com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
                                
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                `\n❌ ${error.message}`
+            );
                 }
             }
             break;
@@ -149,30 +161,28 @@ Nacionalidade: ${author.nationality}
         case '5':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID do autor: '
-                    )
                 );
 
                 const author = await authorController.findAuthorById(id);
                 if (!author) {
-                    console.log(
-                        '\nAutor não encontrado.');
+                    console.log('\n⚠️ Autor não encontrado.');
                         break;
                 }
                 await authorController.deleteAuthor(id);
-                console.log('\nAutor removido com sucesso.')
+                console.log('\n✅ Autor removido com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
                                
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                `\n❌ ${error.message}`
+            );
                 }
             }
             break;
@@ -181,7 +191,8 @@ Nacionalidade: ${author.nationality}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.'
+);
             
     }
     if (option !== '0') {

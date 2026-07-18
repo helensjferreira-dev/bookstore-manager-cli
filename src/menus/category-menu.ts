@@ -1,7 +1,7 @@
 import { bookController, categoryController } from "../config/dependencies.js";
 import type { Category } from "../models/category.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showCategoryMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showCategoryMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  CATEGORIAS
-==================================
+========================================
+         MENU DE CATEGORIAS
+========================================
 
 1 - Cadastrar Categoria
 2 - Listar Categorias
@@ -24,6 +24,8 @@ export async function showCategoryMenu(): Promise<void> {
 8 - Listar Categorias de um Livro
 
 0 - Voltar ao Menu Principal
+
+========================================
 
             `);
     option = await rl.question(
@@ -44,17 +46,17 @@ export async function showCategoryMenu(): Promise<void> {
                 await categoryController.createCategory({
                     name, description
                 } as Category);
-                console.log('\nCategoria cadastrada com sucesso.')
+                console.log('\n✅ Categoria cadastrada com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -62,18 +64,27 @@ export async function showCategoryMenu(): Promise<void> {
         case '2':
             try {
 
-                const categories = await categoryController.listCategories();
+                const categories =
+            await categoryController.listCategories();
+
+                if (categories.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhuma categoria cadastrada.'
+                    );
+                    break;
+                }
+
                 console.table(categories);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -81,33 +92,37 @@ export async function showCategoryMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da categoria: '
-                    )
                 );
 
                 const category = await categoryController.findCategoryById(id);
                 if (!category) {
                     console.log(
-                        '\nCategoria não encontrada.');
+                        '\n⚠️ Categoria não encontrada.');
                         break;
                 }
                 console.log(`
+========================================
+          DADOS DA CATEGORIA
+========================================
+
 ID: ${category.id}
 Nome: ${category.name}
 Descrição: ${category.description}
+
+========================================
 `)
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -115,16 +130,14 @@ Descrição: ${category.description}
         case '4':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da categoria: '
-                    )
                 );
 
                 const category = await categoryController.findCategoryById(id);
                 if (!category) {
                     console.log(
-                        '\nCategoria não encontrada.');
+                        '\n⚠️ Categoria não encontrada.');
                         break;
                 }
 
@@ -135,17 +148,17 @@ Descrição: ${category.description}
 
                 await categoryController.updateCategory({
                     id, name, description} as Category);
-                console.log('\nCategoria atualizada com sucesso.')
+                console.log('\n✅ Categoria atualizada com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -153,30 +166,28 @@ Descrição: ${category.description}
         case '5':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da categoria: '
-                    )
                 );
 
                 const category = await categoryController.findCategoryById(id);
                 if (!category) {
                     console.log(
-                        '\nCategoria não encontrada.');
+                        '\n⚠️ Categoria não encontrada.');
                         break;
                 }
                 await categoryController.deleteCategory(id);
-                console.log('\nCategoria removida com sucesso.')
+                console.log('\n✅ Categoria removida com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -185,32 +196,40 @@ Descrição: ${category.description}
             try {
 
                 const categories = await categoryController.listCategories();
-                console.log('Categorias disponíveis');                
+                if (categories.length === 0) {
+                    console.log('\n⚠️ Nenhuma categoria cadastrada.');
+                    break;
+                }
+                console.log('\n🏷️ Categorias disponíveis:');                
                 console.table(categories);
 
-                const categoryId = Number(await askInput(
+                const categoryId = await askPositiveInteger(
                     'Informe o ID da categoria: '
-                ));
+                );
                 const books = await bookController.listBooks();
-                console.log('Livros cadastrados');
+                if (books.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+                console.log('\n📚 Livros disponíveis:');
                 console.table(books);                
-                const bookId = Number(await askInput(
+                const bookId =  await askPositiveInteger(
                     'Informe o ID do livro: '
-                ));             
+                );             
 
                 await categoryController.assignCategoryToBook(bookId, categoryId)
 
-                console.log('\nCategoria associada ao livro com sucesso.');
+                console.log('\n✅ Categoria associada ao livro com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -219,32 +238,40 @@ Descrição: ${category.description}
             try {
 
                 const categories = await categoryController.listCategories();
-                console.log('Categorias disponíveis');                
+                if (categories.length === 0) {
+                    console.log('\n⚠️ Nenhuma categoria cadastrada.');
+                    break;
+                }
+                console.log('\n🏷️ Categorias disponíveis:');                
                 console.table(categories);
 
-                const categoryId = Number(await askInput(
+                const categoryId = await askPositiveInteger(
                     'Informe o ID da categoria: '
-                ));
+                );
                 const books = await bookController.listBooks();
-                console.log('Livros cadastrados');
+                if (books.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+                console.log('\n📚 Livros disponíveis:');
                 console.table(books);                
-                const bookId = Number(await askInput(
+                const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
-                ));             
+                );             
 
                 await categoryController.removeCategoryFromBook(bookId, categoryId)
 
-                console.log('\nCategoria removida do livro com sucesso.');
+                console.log('\n✅ Categoria removida do livro com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -253,32 +280,37 @@ Descrição: ${category.description}
             try {
 
                 const books = await bookController.listBooks();
-                console.log('Livros cadastrados');
+                if (books.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+                console.log('\n📚 Livros disponíveis:');
                 console.table(books);  
 
-                const bookId = Number(await askInput(
+                const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
-                ));             
+                );             
 
                 const categories = await categoryController.listCategoriesByBook(bookId);
 
                 if (!categories.length) {
                     console.log(
-                        '\nNenhuma categoria encontrada.'
+                        '\n⚠️ Nenhuma categoria encontrada.'
                     );
                     break;
                 }
+                console.log('\n🏷️ Categorias do livro:');
                 console.table(categories);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -287,7 +319,9 @@ Descrição: ${category.description}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log(
+                '\n⚠️ Opção inválida. Tente novamente.'
+);
             
     }
     if (option !== '0') {

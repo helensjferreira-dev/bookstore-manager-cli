@@ -1,7 +1,7 @@
 import { publisherController } from "../config/dependencies.js";
 import type { Publisher } from "../models/publisher.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger, OperationCancelledError } from "../utils/input-helper.js";
 
 export async function showPublisherMenu(): Promise<void> {
     let option = '';
@@ -9,9 +9,9 @@ export async function showPublisherMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  EDITORAS
-==================================
+========================================
+           MENU DE EDITORAS
+========================================
 
 1 - Cadastrar Editora
 2 - Listar Editoras
@@ -21,6 +21,7 @@ export async function showPublisherMenu(): Promise<void> {
 
 0 - Voltar ao Menu Principal
 
+========================================
             `);
     option = await rl.question(
         'Escolha uma opção: '
@@ -49,17 +50,17 @@ export async function showPublisherMenu(): Promise<void> {
                 await publisherController.createPublisher({
                     name, city, email, phone, website
                 } as Publisher);
-                console.log('\nEditora cadastrada com sucesso.')
+                console.log('\n✅ Editora cadastrada com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -68,17 +69,22 @@ export async function showPublisherMenu(): Promise<void> {
             try {
 
                 const publishers = await publisherController.listPublishers();
+                
+                if (publishers.length === 0) {
+                    console.log('\n⚠️ Nenhuma editora cadastrada.');
+                        break;
+                }
                 console.table(publishers);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -86,36 +92,40 @@ export async function showPublisherMenu(): Promise<void> {
         case '3':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da editora: '
-                    )
                 );
 
                 const publisher = await publisherController.findPublisherById(id);
                 if (!publisher) {
                     console.log(
-                        '\nEditora não encontrada.');
+                        '\n⚠️ Editora não encontrada.');
                         break;
                 }
                 console.log(`
+========================================
+          DADOS DA EDITORA
+========================================
+
 ID: ${publisher.id}
 Nome: ${publisher.name}
 Cidade: ${publisher.city}
 E-mail: ${publisher.email}
 Telefone: ${publisher.phone}
 Site: ${publisher.website}
-`)
+
+========================================
+`);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -123,16 +133,14 @@ Site: ${publisher.website}
         case '4':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da editora: '
-                    )
                 );
 
                 const publisher = await publisherController.findPublisherById(id);
                 if (!publisher) {
                     console.log(
-                        '\nEditora não encontrada.');
+                        '\n⚠️ Editora não encontrada.');
                         break;
                 }
 
@@ -152,17 +160,17 @@ Site: ${publisher.website}
 
                 await publisherController.updatePublisher({
                     id, name, city, email, phone, website} as Publisher);
-                console.log('\nEditora atualizada com sucesso.')
+                console.log('\n✅ Editora atualizada com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -170,30 +178,28 @@ Site: ${publisher.website}
         case '5':
             try {
 
-                const id = Number(
-                    await askInput(
+                const id = await askPositiveInteger(
                         'Informe o ID da editora: '
-                    )
                 );
 
                 const publisher = await publisherController.findPublisherById(id);
                 if (!publisher) {
                     console.log(
-                        '\nEditora não encontrada.');
+                        '\n⚠️ Editora não encontrada.');
                         break;
                 }
                 await publisherController.deletePublisher(id);
-                console.log('\nEditora removida com sucesso.')
+                console.log('\n✅ Editora removida com sucesso.');
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nOperação cancelada.');
+                    console.log('\nℹ️ Operação cancelada pelo usuário.');
                     break;
                 } 
 
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -202,7 +208,7 @@ Site: ${publisher.website}
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.');
             
     }
     if (option !== '0') {

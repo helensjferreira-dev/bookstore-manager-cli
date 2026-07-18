@@ -7,9 +7,9 @@ export async function showReportMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      MENU  DE  RELATÓRIOS
-==================================
+========================================
+        MENU DE RELATÓRIOS
+========================================
 
 1 - Inventário da Biblioteca
 
@@ -28,6 +28,7 @@ export async function showReportMenu(): Promise<void> {
 
 0 - Voltar ao Menu Principal
 
+========================================
             `);
     option = await rl.question(
         'Escolha uma opção: '
@@ -37,14 +38,23 @@ export async function showReportMenu(): Promise<void> {
         case '1':
             try {
 
-                const libraryInventory =       await reportController.listLibraryInventory();
-                console.log('Inventário da Biblioteca');
+                const libraryInventory =
+                await reportController.listLibraryInventory();
+
+                if (libraryInventory.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum item encontrado no inventário.'
+                    );
+                    break;
+                }
+
+                console.log('\n📚 Inventário da Biblioteca:');
                 console.table(libraryInventory);
 
             } catch(error) {
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -53,13 +63,17 @@ export async function showReportMenu(): Promise<void> {
             try {
 
                 const availableBooks = await reportController.listAvailableBooks();
-                console.log('Livros disponíveis para empréstimo');
+                if (availableBooks.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+                console.log('\n📚 Livros disponíveis para empréstimo:');
                 console.table(availableBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -68,13 +82,17 @@ export async function showReportMenu(): Promise<void> {
             try {
 
                 const borrowedBooks = await reportController.listCurrentBorrowedBooks();
-                console.log('Livros atualmente emprestados');
+                if (borrowedBooks.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+                console.log('\n📚 Livros atualmente emprestados:');
                 console.table(borrowedBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -82,13 +100,19 @@ export async function showReportMenu(): Promise<void> {
         case '4':
             try {
                 const mostBorrowedBooks = await reportController.listMostBorrowedBooks();
-                console.log('Livros mais emprestados da Biblioteca');
+                if (mostBorrowedBooks.length === 0) {
+                    console.log(
+                        '\n⚠️ Nenhum livro cadastrado.'
+                    );
+                    break;
+                }
+                console.log('\n📚 Livros mais emprestados:');
                 console.table(mostBorrowedBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -98,13 +122,17 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                 const activeLoans = await reportController.listActiveLoans();
-                console.log('Empréstimos ativos');
+                if (activeLoans.length === 0) {
+                    console.log('\n⚠️ Nenhum empréstimo ativo cadastrado.');
+                    break;
+                }
+                console.log('\n📖 Empréstimos ativos:');
                 console.table(activeLoans);
 
             } catch(error) {
                 if (error instanceof Error) {
                     console.error(
-                        `\nErro: ${error.message}`);
+                        `\n❌ ${error.message}`);
                 }
             }
             break;
@@ -113,13 +141,17 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                     const overdueLoans = await reportController.listOverdueLoans();
-                    console.log('Empréstimos em atraso de devolução');
+                    if (overdueLoans.length === 0) {
+                        console.log('\n⚠️ Nenhum empréstimo em atraso cadastrado.');
+                    break;
+                    } 
+                    console.log('\n⏰ Empréstimos em atraso:');
                     console.table(overdueLoans);
 
                 } catch(error) {
                     if (error instanceof Error) {
                         console.error(
-                            `\nErro: ${error.message}`);
+                            `\n❌ ${error.message}`);
                     }
                 }
                 break;
@@ -128,13 +160,18 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                     const booksByAuthor = await reportController.listBooksByAuthor();
-                    console.log('Livros por Autor');
+                    if (booksByAuthor.length === 0) {
+                    console.log('\n⚠️ Nenhum livro cadastrado.');
+                    break;
+                }
+
+                    console.log('\n📚 Livros por Autor:');
                     console.table(booksByAuthor);
 
                 } catch(error) {
                     if (error instanceof Error) {
                         console.error(
-                            `\nErro: ${error.message}`);
+                            `\n❌ ${error.message}`);
                     }
                 }
                 break;
@@ -143,13 +180,17 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                     const booksByCategory = await reportController.listBooksByCategory();
-                    console.log('Livros por Categoria');
+                    if (booksByCategory.length === 0) {
+                    console.log('\n⚠️ Nenhuma categoria associada a livros.');
+                    break;
+                }
+                    console.log('\n📚 Livros por Categoria:');
                     console.table(booksByCategory);
 
                 } catch(error) {
                     if (error instanceof Error) {
                         console.error(
-                            `\nErro: ${error.message}`);
+                            `\n❌ ${error.message}`);
                     }
                 }
                 break;
@@ -158,13 +199,17 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                     const booksByPublisher = await reportController.listBooksByPublisher();
-                    console.log('Livros por Editora');
+                    if (booksByPublisher.length === 0) {
+                    console.log('\n⚠️ Nenhuma editora associada a livros.');
+                    break;
+                }
+                    console.log('\n📚 Livros por Editora:');
                     console.table(booksByPublisher);
 
                 } catch(error) {
                     if (error instanceof Error) {
                         console.error(
-                            `\nErro: ${error.message}`);
+                            `\n❌ ${error.message}`);
                     }
                 }
                 break;
@@ -173,13 +218,17 @@ export async function showReportMenu(): Promise<void> {
 
             try {
                     const clientsWithActiveLoans = await reportController.listClientsWithActiveLoans();
-                    console.log('Clientes com empréstimos ativos');
+                    if (clientsWithActiveLoans.length === 0) {
+                    console.log('\n⚠️ Nenhum cliente possui empréstimos ativos.');
+                    break;
+                }
+                    console.log('\n👥 Clientes com empréstimos ativos:');
                     console.table(clientsWithActiveLoans);
 
                 } catch(error) {
                     if (error instanceof Error) {
                         console.error(
-                            `\nErro: ${error.message}`);
+                            `\n❌ ${error.message}`);
                     }
                 }
                 break;
@@ -188,7 +237,7 @@ export async function showReportMenu(): Promise<void> {
             return;
 
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.');
             
     }
     if (option !== '0') {

@@ -13,9 +13,9 @@ export async function showMainMenu(): Promise<void> {
     while (option !== '0') {
         console.clear();
         console.log(`
-==================================
-      BOOKSTORE  MANAGER  CLI
-==================================
+========================================
+   📚 BOOKSTORE MANAGER CLI 📚
+========================================
 
 1 - Autores
 2 - Editoras
@@ -26,6 +26,8 @@ export async function showMainMenu(): Promise<void> {
 7 - Relatórios
 
 0 - Encerrar Aplicação
+
+========================================
             `);
     option = await rl.question(
         'Escolha uma opção: '
@@ -53,14 +55,21 @@ export async function showMainMenu(): Promise<void> {
         case '7':
             await showReportMenu();
             break;
-        case '0':
-            console.log('Encerrando a aplicação.');
-            console.log(
-                '\nObrigado por utilizar o BookStore Manager CLI.'
-            )
-            break;
+case '0':
+    console.log(`
+========================================
+👋 Encerrando a aplicação...
+
+📚 Obrigado por utilizar o
+BookStore Manager CLI!
+
+Até logo!
+========================================
+`);
+    break;
+
         default:
-            console.log('Opção inválida.');
+            console.log('\n⚠️ Opção inválida. Tente novamente.');
             
     }
     if (option !== '0') {
