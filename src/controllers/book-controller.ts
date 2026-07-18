@@ -17,6 +17,10 @@ export class BookController {
                 return await this.bookService.findBookById(id);
         }
 
+        public async findBookByIsbn (isbn: string): Promise<Book | null> {
+                return await this.bookService.findBookByIsbn(isbn);
+        }
+
         public async updateBook (book: Book): Promise<void> {
                 await this.bookService.updateBook(book);
         }

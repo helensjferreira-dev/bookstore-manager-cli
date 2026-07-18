@@ -88,6 +88,19 @@ export class BookService {
                 return await this.bookRepository.findBookById(id);
     }
 
+        public async findBookByIsbn (isbn: string): Promise<Book | null> {
+                if (!isbn.trim()) {
+                    throw new Error('ID do livro inválido.');
+                }
+                const isbnRegex = /^(?:\d{10}|\d{13})$/;
+                if (!isbnRegex.test(isbn.trim())) {
+                    throw new Error(
+                        'Formato de ISBN inválido.'
+                    );
+                }
+                return await this.bookRepository.findBookByIsbn(isbn);
+    }
+
     public async updateBook (book: Book): Promise<void> {
                 if (book.id <= 0) {
                     throw new Error('ID do livro inválido.');

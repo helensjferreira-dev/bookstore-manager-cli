@@ -1,4 +1,4 @@
-import { authorController, bookController, publisherController } from "../config/dependencies.js";
+import { authorController, bookController, publisherController, categoryController } from "../config/dependencies.js";
 import type { Book } from "../models/book.js";
 import { rl } from "../utils/readline-util.js";
 import { askInput, askYear, askPositiveInteger,  OperationCancelledError } from "../utils/input-helper.js";
@@ -55,7 +55,7 @@ export async function showBookMenu(): Promise<void> {
                 console.log('\n📚 Autores disponíveis:');
                 console.table(authors);
                 const authorId = await askPositiveInteger(
-                    'Informe o ID do Autor: '
+                    'Informe o ID do autor: '
                 );
                 const publishers = await publisherController.listPublishers();
                 if (publishers.length === 0) {
@@ -65,17 +65,92 @@ export async function showBookMenu(): Promise<void> {
                 console.log('\n🏢 Editoras disponíveis:');
                 console.table(publishers);
                 const publisherId = await askPositiveInteger(
-                    'Informe o ID da Editora: '
+                    'Informe o ID da editora: '
                 );
+                const categories =
+                await categoryController.listCategories();
+
+                if (categories.length === 0) {
+                    throw new Error(
+                        'Nenhuma categoria cadastrada.'
+                    );
+                }
+
+                console.log('\n🏷️ Categorias disponíveis:');
+                console.table(categories);
+
+                const totalCategories =
+                    await askPositiveInteger(
+                        'Quantas categorias deseja associar ao livro? '
+                    );
+
+                if (totalCategories > categories.length) {
+                    throw new Error(
+                        'Não é possível associar mais categorias do que as cadastradas.'
+                    );
+                }
+
+                const selectedCategories =
+                    new Set<number>();
+
+                for (let i = 1; i <= totalCategories; i++) {
+
+                    const categoryId =
+                        await askPositiveInteger(
+                            `Informe o ID da categoria ${i}: `
+                        );
+                    const categoryExists =
+                        categories.some(
+                            category =>
+                                category.id === categoryId
+                        );
+
+                    if (!categoryExists) {
+                        console.log(
+                            '\n⚠️ Categoria não encontrada.'
+                        );
+                        i--;
+                        continue;
+                    }
+
+                    if (selectedCategories.has(categoryId)) {
+                        console.log(
+                            '\n⚠️ Categoria já selecionada.'
+                        );
+                        i--;
+                        continue;
+                    }
+
+                    selectedCategories.add(categoryId);
+                }
 
                 await bookController.createBook({
                     title, isbn, publicationYear, totalQuantity, availableQuantity, authorId, publisherId
                 } as Book);
-                console.log('\n✅ Livro cadastrado com sucesso.');
+                
+
+                const createdBook =
+                    await bookController.findBookByIsbn(isbn);
+
+                if (!createdBook) {
+                    throw new Error(
+                        'Erro ao localizar o livro recém-cadastrado.'
+                    );
+                }
+                for (const categoryId of selectedCategories) {
+
+                    await categoryController
+                        .assignCategoryToBook(
+                            createdBook.id,
+                            categoryId
+                        );
+                }
+
+                console.log('\n✅ Livro e categorias cadastrados com sucesso.');
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nℹ️ Operação cancelada pelo usuário.');
+                    console.log('\nℹ️  Operação cancelada pelo usuário.');
                     break;
                 } 
 
@@ -100,7 +175,7 @@ export async function showBookMenu(): Promise<void> {
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nℹ️ Operação cancelada pelo usuário.');
+                    console.log('\nℹ️  Operação cancelada pelo usuário.');
                     break;
                 } 
 
@@ -144,7 +219,7 @@ ID da Editora: ${book.publisherId}
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nℹ️ Operação cancelada pelo usuário.');
+                    console.log('\nℹ️  Operação cancelada pelo usuário.');
                     break;
                 } 
 
@@ -214,7 +289,7 @@ ID da Editora: ${book.publisherId}
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nℹ️ Operação cancelada pelo usuário.');
+                    console.log('\nℹ️  Operação cancelada pelo usuário.');
                     break;
                 } 
 
@@ -244,7 +319,7 @@ ID da Editora: ${book.publisherId}
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
-                    console.log('\nℹ️ Operação cancelada pelo usuário.');
+                    console.log('\nℹ️  Operação cancelada pelo usuário.');
                     break;
                 } 
 
