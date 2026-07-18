@@ -3,7 +3,7 @@ import { rl } from './readline-util.js';
 // Custom error
 export class OperationCancelledError extends Error {
   constructor() {
-    super('Operation cancelled.');
+    super('Operação cancelada.');
     this.name = 'OperationCancelledError';
   }
 }
@@ -33,7 +33,7 @@ export async function askNumber(
 
   if (!input.trim()) {
     throw new Error(
-      'Value is required.'
+      'O valor é obrigatório.'
     );
   }
 
@@ -41,7 +41,7 @@ export async function askNumber(
 
   if (Number.isNaN(value)) {
     throw new Error(
-      'Please enter a valid number.'
+      'Informe um número válido.'
     );
   }
 
@@ -57,7 +57,7 @@ export async function askInteger(
 
   if (!Number.isInteger(value)) {
     throw new Error(
-      'Please enter a valid integer.'
+      'Informe um número inteiro válido.'
     );
   }
 
@@ -73,7 +73,7 @@ export async function askPositiveInteger(
 
   if (value <= 0) {
     throw new Error(
-      'Value must be greater than zero.'
+      'O valor deve ser maior que zero.'
     );
   }
 
@@ -89,7 +89,7 @@ export async function askDate(
 
   if (!input.trim()) {
     throw new Error(
-      'Date is required.'
+      'Data é obrigatória.'
     );
   }
 
@@ -97,7 +97,7 @@ export async function askDate(
 
   if (isNaN(date.getTime())) {
     throw new Error(
-      'Invalid date.'
+      'Data inválida.'
     );
   }
 
@@ -119,7 +119,7 @@ export async function askYear(
     year > currentYear
   ) {
     throw new Error(
-      'Invalid publication year.'
+      'Ano de publicação inválido.'
     );
   }
 
