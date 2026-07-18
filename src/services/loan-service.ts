@@ -11,28 +11,38 @@ export class LoanService {
     }
 
     public async createLoan (loan: Loan): Promise<void> {
-        try {
+
             const LOAN_DAYS = 7;
             if (loan.bookId <= 0) {
-                    throw new Error('Invalid book id.');
+                    throw new Error('ID do livro inválido.');
                 }
             const book = await this.bookRepository.findBookById(loan.bookId);
             if (!book) {
-                throw new Error('Book not found.');
+                throw new Error('Livro não encontrado.');
             }
             if (book.availableQuantity <= 0) {
-                throw new Error('Book is not available for loan.');
+                throw new Error('Livro indisponível para empréstimo.');
             }
             if (loan.clientId <= 0) {
-                    throw new Error('Invalid client id.');
+                    throw new Error('ID do cliente inválido.');
                 }
             const client = await this.clientRepository.findClientById(loan.clientId);
                 if (!client) {
-                    throw new Error('Client not found.');
+                    throw new Error('Cliente não encontrado.');
                 }
+            const hasSameBookLoan = activeLoans.some(
+                activeLoan =>
+                    activeLoan.bookId === loan.bookId
+            );
+
+            if (hasSameBookLoan) {
+                throw new Error(
+                    'O cliente já possui um empréstimo ativo deste livro.'
+                );
+            }
             const activeLoans = await this.loanRepository.findActiveLoansByClientId(loan.clientId);
             if (activeLoans.length >= 3) {
-                throw new Error('Client has reached the maximum number of active loans.');
+                throw new Error('O cliente já possui o número máximo de 3 empréstimos ativos.');
             }
             const hasOverdueLoan = activeLoans.some(
 
@@ -40,9 +50,10 @@ export class LoanService {
                     activeLoan.dueDate < new Date()
             );
             if (hasOverdueLoan) {
-                throw new Error('Client has overdue loans.');
+                throw new Error('O cliente possui empréstimos em atraso.');
 
             }
+
             loan.status = LoanStatus.ACTIVE;
             loan.returnDate = null;
             const calculatedDueDate = new Date();
@@ -55,105 +66,61 @@ export class LoanService {
 
             // Decreasing available quantity
             await this.bookRepository.decreaseAvailableQuantity(loan.bookId);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error creating loan:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while creating loan.');
-        }
     }
 
     public async listLoans (): Promise<Loan[]> {
-        try {
+
             return await this.loanRepository.listLoans();
 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error listing loans:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while listing loans.');
-        }
     }
 
     public async findLoanById (id: number): Promise<Loan | null> {
-        try {
+
                 if (id <= 0) {
-                    throw new Error('Invalid loan id.');
+                    throw new Error('ID do empréstimo inválido.');
                 }
                 return await this.loanRepository.findLoanById(id);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding loan by id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding loan.');
-        }
     }
 
     public async findLoanByClientId (clientId: number): Promise<Loan[]> {
-        try {
+
                 if (clientId <= 0) {
-                    throw new Error('Invalid client id.');
+                    throw new Error('ID do cliente inválido.');
                 }
                 return await this.loanRepository.findLoanByClientId(clientId);
                 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding loan by client id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding loan.');
-        }
     }
 
     public async findActiveLoansByClientId (clientId: number): Promise<Loan[]> {
-        try {
+
                 if (clientId <= 0) {
-                    throw new Error('Invalid client id.');
+                    throw new Error('ID do cliente inválido.');
                 }
 
                 return await this.loanRepository.findActiveLoansByClientId(clientId);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding loans by client id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding loans.');
-        }
     }
+
     public async findActiveLoansByBookId (bookId: number): Promise<Loan[]> {
-        try {
+
                 if (bookId <= 0) {
-                    throw new Error('Invalid book id.');
+                    throw new Error('ID do livro inválido.');
                 }
 
                 return await this.loanRepository.findActiveLoansByBookId(bookId);
 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding loans by book id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding loans.');
-        }
     }
 
     public async returnLoan (loanId: number): Promise<void> {
-        try {
+
             if (loanId <= 0) {
-    throw new Error('Invalid loan id.');
+    throw new Error('ID do empréstimo inválido.');
 }
             const loan = await this.loanRepository.findLoanById(loanId);
             if (!loan) {
-                throw new Error('Loan not found.');
+                throw new Error('Empréstimo não encontrado.');
             }
             if (loan.status === LoanStatus.RETURNED) {
-                throw new Error('Loan already returned.');
+                throw new Error('Este empréstimo já foi devolvido.');
             }
             const returnDate = new Date();
 
@@ -162,12 +129,5 @@ export class LoanService {
             // Increasing available quantity
             await this.bookRepository.increaseAvailableQuantity(loan.bookId);
 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error returning loan:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while returning loan.');
-        }
     }
 }

@@ -25,10 +25,10 @@ export class ReportRepository {
 
     } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing library inventory.', error);
+                    console.error('Erro ao listar o inventário da biblioteca.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing library inventory.');
+                throw new Error ('Erro desconhecido ao listar o inventário da biblioteca.');
     }
 }
     public async listActiveLoans (): Promise<any[]> {
@@ -52,10 +52,10 @@ export class ReportRepository {
     
             } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing active loans.', error);
+                    console.error('Erro ao listar os empréstimos ativos.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing active loans.');
+                throw new Error ('Erro desconhecido ao listar os empréstimos ativos.');
             }
 
     }
@@ -78,10 +78,10 @@ export class ReportRepository {
 
     } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing available books.', error);
+                    console.error('Erro ao listar os livros disponíveis.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing available books.');
+                throw new Error ('Erro desconhecido ao listar os livros disponíveis.');
     }
 }
     public async listOverdueLoans (): Promise<any[]> {
@@ -106,10 +106,10 @@ export class ReportRepository {
     
             } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing overdue loans.', error);
+                    console.error('Erro ao listar os empréstimos em atraso.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing overdue loans.');
+                throw new Error ('Erro desconhecido ao listar os empréstimos em atraso.');
             }
     }
 
@@ -129,10 +129,10 @@ export class ReportRepository {
     
             } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing author books.', error);
+                    console.error('Erro ao listar os livros por autor.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing author books.');
+                throw new Error ('Erro desconhecido ao listar os livros por autor.');
             }
     }
     public async listBooksByCategory (): Promise<any[]> {
@@ -153,10 +153,10 @@ export class ReportRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error listing books by category.', error);
+                console.error('Erro ao listar os livros por categoria.', error);
                 throw error;
             }
-            throw new Error ('Unknown error while listing books by category.');
+            throw new Error ('Erro desconhecido ao listar os livros por categoria.');
         }
 
 }
@@ -183,14 +183,14 @@ export class ReportRepository {
 
         if (error instanceof Error) {
             console.error(
-                'Error listing clients with active loans.',
+                'Erro ao listar os clientes com empréstimos ativos.',
                 error
             );
             throw error;
         }
 
         throw new Error(
-            'Unknown error while listing clients with active loans.'
+            'Erro desconhecido ao listar os clientes com empréstimos ativos.'
         );
     }
 }
@@ -220,14 +220,14 @@ export class ReportRepository {
 
         if (error instanceof Error) {
             console.error(
-                'Error listing active borrowed books.',
+                'Erro ao listar os livros atualmente emprestados.',
                 error
             );
             throw error;
         }
 
         throw new Error(
-            'Unknown error while listing active borrowed books.'
+            'Erro desconhecido ao listar os livros atualmente emprestados.'
         );
     }
 }
@@ -254,14 +254,14 @@ export class ReportRepository {
 
         if (error instanceof Error) {
             console.error(
-                'Error listing most borrowed books.',
+                'Erro ao listar os livros mais emprestados.',
                 error
             );
             throw error;
         }
 
         throw new Error(
-            'Unknown error while listing most borrowed books.'
+            'Erro desconhecido ao listar os livros mais emprestados.'
         );
     }
 }
@@ -281,10 +281,10 @@ export class ReportRepository {
     
             } catch (error) {
                 if (error instanceof Error) {
-                    console.error('Error listing books by publisher.', error);
+                    console.error('Erro ao listar os livros por editora.', error);
                     throw error;
                 }
-                throw new Error ('Unknown error while listing books by publisher.');
+                throw new Error ('Erro desconhecido ao listar os livros por editora.');
             }
 
     }

@@ -24,10 +24,10 @@ export class ClientRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating client:', error);
+                console.error('Erro ao cadastrar o cliente:', error);
                 throw error;
             }
-            throw new Error ('Uknown error while creating client.');
+            throw new Error ('Erro desconhecido ao cadastrar o cliente:');
         }
     }
     public async listClients (): Promise<Client[]> {
@@ -50,10 +50,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error listing clients:', error);
+            console.error('Erro ao listar os clientes:', error);
             throw error;
         }
-        throw new Error ('Uknown error while listing clients.');
+        throw new Error ('Erro desconhecido ao listar os clientes.');
     }
 }
 
@@ -79,10 +79,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding client by id:', error);
+            console.error('Erro ao localizar o cliente pelo ID:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding client.');
+        throw new Error ('Erro desconhecido ao localizar o cliente.');
     }
 }
     public async findClientByCpf (cpf: string): Promise<Client | null> {
@@ -107,10 +107,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding client by cpf:', error);
+            console.error('Erro ao localizar o cliente pelo CPF:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding client.');
+        throw new Error ('Erro desconhecido ao localizar o cliente.');
     }
 }
     public async findClientByEmail (email: string): Promise<Client | null> {
@@ -135,10 +135,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding client by email:', error);
+            console.error('Erro ao localizar o cliente pelo e-mail:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding client.');
+        throw new Error ('Erro desconhecido ao localizar o cliente.');
     }
 }
     public async updateClient (client: Client): Promise<void> {
@@ -166,10 +166,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error updating client:', error);
+            console.error('Erro ao atualizar o cliente:', error);
             throw error;
         }
-        throw new Error ('Uknown error while updating client.');
+        throw new Error ('Erro desconhecido ao atualizar o cliente:');
     }
 }
     public async deleteClient (id: number): Promise<void> {
@@ -182,10 +182,10 @@ export class ClientRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error deleting client:', error);
+            console.error('Erro ao remover o cliente:', error);
             throw error;
         }
-        throw new Error ('Uknown error while deleting client.');
+        throw new Error ('Erro desconhecido ao remover o cliente.');
     }
 }
 }

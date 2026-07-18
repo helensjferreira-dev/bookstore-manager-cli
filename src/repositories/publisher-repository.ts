@@ -25,12 +25,12 @@ export class PublisherRepository {
             
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating publisher:', error);
+                console.error('Erro ao cadastrar a editora:', error);
                 throw error;
 
         }
 
-        throw new Error ('Unknown error while creating publisher.');
+        throw new Error ('Erro desconhecido ao cadastrar a editora.');
 
     }
 }
@@ -56,12 +56,12 @@ export class PublisherRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error listing publishers:', error);
+                console.error('Erro ao listar as editoras:', error);
                 throw error;
 
         }
 
-        throw new Error ('Unknown error while listing publishers.');
+        throw new Error ('Erro desconhecido ao listar as editoras.');
 
     }
 }
@@ -88,11 +88,11 @@ export class PublisherRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error finding publisher by id:', error);
+                console.error('Erro ao localizar a editora pelo ID:', error);
                 throw error;
 
         }
-        throw new Error ('Unknown error while finding publisher.');
+        throw new Error ('Erro desconhecido ao localizar a editora.');
 
     }
 }
@@ -118,11 +118,11 @@ export class PublisherRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error finding publisher by name:', error);
+                console.error('Erro ao localizar a editora pelo nome:', error);
                 throw error;
 
         }
-        throw new Error ('Unknown error while finding publisher.');
+        throw new Error ('Erro desconhecido ao localizar a editora.');
 
     }
 }
@@ -152,11 +152,11 @@ export class PublisherRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error updating publisher:', error);
+                console.error('Erro ao atualizar a editora:', error);
                 throw error;
 
         }
-        throw new Error ('Unknown error while updating publisher.');
+        throw new Error ('Erro desconhecido ao atualizar a editora.');
 
     }
 }
@@ -173,11 +173,11 @@ export class PublisherRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error deleting publisher:', error);
+                console.error('Erro ao remover a editora:', error);
                 throw error;
 
         }
-        throw new Error ('Unknown error while deleting publisher.');
+        throw new Error ('Erro desconhecido ao remover a editora.');
 
     }
 

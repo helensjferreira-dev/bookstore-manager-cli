@@ -21,13 +21,14 @@ export class AuthorRepository {
             
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating author:', error);
+                console.error('Erro ao cadastrar o autor:', error);
                 throw error;
             }
-            throw new Error ('Unknown error while creating author.')
-
+            throw new Error ('Erro desconhecido ao cadastrar o autor.');
         }
-    }
+  
+        }
+
     public async listAuthors(): Promise<Author[]> {
         try {
             const query = `
@@ -46,10 +47,10 @@ export class AuthorRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error listing authors', error);
+                console.error('Erro ao listar os autores:', error);
                 throw error;
             }
-            throw new Error ('Unknown error while listing authors.');
+            throw new Error ('Erro desconhecido ao listar os autores.');
         }
     }
     public async findAuthorById(id: number): Promise<Author | null> {
@@ -72,9 +73,9 @@ export class AuthorRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error finding author by id:', error);
+                console.error('Erro ao localizar o autor pelo ID:', error);
             }
-            throw new Error ('Unknown error while finding author.');
+            throw new Error ('Erro desconhecido ao localizar o autor.');
         }
     }
     public async findAuthorByName(name: string): Promise<Author | null> {
@@ -97,9 +98,9 @@ export class AuthorRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error finding author by name:', error);
+                console.error('Erro ao localizar o autor pelo nome:', error);
             }
-            throw new Error ('Unknown error while finding author.');
+            throw new Error ('Erro desconhecido ao localizar o autor.');
         }
     }
 
@@ -123,10 +124,10 @@ export class AuthorRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error updating author:', error);
+                console.error('Erro ao atualizar o autor:', error);
                 throw error;
             }
-            throw new Error ('Unknown error while uppdating author.');
+            throw new Error ('Erro desconhecido ao atualizar o autor.');
         }
 
     }
@@ -140,10 +141,10 @@ export class AuthorRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error deleting author:', error);
+                console.error('Erro ao remover o autor:', error);
                 throw error;
             }
-            throw new Error('Unknown error while deleting author.');
+            throw new Error('Erro desconhecido ao remover o autor.');
         }
 
     }

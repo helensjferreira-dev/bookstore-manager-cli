@@ -10,123 +10,85 @@ export class AuthorService {
 
         }
     public async createAuthor (author: Author): Promise<void> {
-        try {
+
             if (!author.name.trim()) {
-                throw new Error('Author name is required.');
+                throw new Error('Nome do autor é obrigatório.');
 }
             if (author.name.trim().length < 3) {
-                throw new Error('Author name must contain at least 3 characters.');
+                throw new Error('O nome do autor deve conter pelo menos 3 caracteres.');
 }
 
             if (!author.nationality.trim()) {
-                throw new Error('Author nationality is required.');
+                throw new Error('Nacionalidade é obrigatória.');
             }
             const existingAuthor = await this.authorRepository.findAuthorByName(author.name);
             if (existingAuthor) {
                 throw new Error(
-                    'Author already exists.'
+                    'Autor já cadastrado.'
                 );
             }
 
             await this.authorRepository.createAuthor(author);
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error creating author:', error);
-                throw error;
-            } throw new Error ('Unknown error while creating author.')
-
-        }
 
     }
 
     public async listAuthors (): Promise<Author[]> {
-        try {
             return await this.authorRepository.listAuthors();
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error listing authors:', error);
-                throw error;
-            } throw new Error ('Unknown error while listing authors.')
-        }
+ 
     }
 
     public async findAuthorById (id: number): Promise<Author | null> {
-        try {
             if (id <= 0) {
-                throw new Error('Invalid author id.');
-}
+                throw new Error('ID do autor inválido.');
+            }
             return await this.authorRepository.findAuthorById(id);
          
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding author by id:', error);
-                throw error;
-            } throw new Error ('Unknown error while finding author.')
-        }
     }
 
     public async updateAuthor (author: Author): Promise<void> {
-        try {
             if (author.id <= 0) {
-                throw new Error('Invalid author id.');
+                throw new Error('ID do autor inválido.');
 }
             if (!author.name.trim()) {
-                throw new Error('Author name is required.');
+                throw new Error('Nome do autor é obrigatório.');
             }
 
             if (author.name.trim().length < 3) {
-                throw new Error('Author name must contain at least 3 characters.');
+                throw new Error('O nome do autor deve conter pelo menos 3 caracteres.');
             }
 
             if (!author.nationality.trim()) {
-                throw new Error('Author nationality is required.');
+                throw new Error('Nacionalidade é obrigatória.');
             }
             const existingAuthorName = await this.authorRepository.findAuthorByName(author.name);
             if (existingAuthorName && existingAuthorName.id !== author.id) {
                 throw new Error(
-                    'Author already exists.'
-                )
+                    'Autor já cadastrado.'
+                );
             }
             const existingAuthor = await this.authorRepository.findAuthorById(author.id)
             if (!existingAuthor) {
-                throw new Error('Author not found.');
+                throw new Error('Autor não encontrado.');
             }
             await this.authorRepository.updateAuthor(author);
 
-        }
-      catch (error) {
-            if (error instanceof Error) {
-                console.error('Error updating author:', error);
-                throw error;
-            } throw new Error ('Unknown error while updating author.')
-        }
     }
 
     public async deleteAuthor (id: number): Promise<void> {
-        try {
             if (id <= 0) {
-                throw new Error('Invalid author id.');
+                throw new Error('ID do autor inválido.');
 }
             const author = await this.authorRepository.findAuthorById(id);
 
             if (!author) {
-                throw new Error ('Author not found.');
+                throw new Error ('Autor não encontrado.');
             }
             const books = await this.bookRepository.findBooksByAuthorId(id);
             if (books.length > 0) {
-                throw new Error('Author cannot be deleted because it is linked to books.');
+                throw new Error('Não é possível remover o autor porque existem livros vinculados a ele.');
             }
             
             await this.authorRepository.deleteAuthor(id);
-            
-        }
-      catch (error) {
-            if (error instanceof Error) {
-                console.error('Error deleting author:', error);
-                throw error;
-            } throw new Error ('Unknown error while deleting author.')
-        }
         
-
     }
 }

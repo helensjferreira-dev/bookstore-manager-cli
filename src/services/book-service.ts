@@ -10,26 +10,26 @@ export class BookService {
     }
 
     public async createBook (book: Book): Promise<void> {
-        try {
+
                 if (!book.title.trim()) {
-                    throw new Error('Book title is required.');
+                    throw new Error('Título do livro é obrigatório.');
                 }
                 if (!book.isbn.trim()) {
-                    throw new Error('Book ISBN is required.');                    
+                    throw new Error('ISBN é obrigatório.');                    
                 }
                 if (book.title.trim().length < 3) {
-                    throw new Error('Book title must contain at least 3 characters.');
+                    throw new Error('O título do livro deve conter pelo menos 3 caracteres.');
                 }
                 const isbnRegex =
     /^(?:\d{10}|\d{13})$/;
                 if (!isbnRegex.test(book.isbn.trim())) {
                     throw new Error(
-                        'Invalid ISBN format.'
+                        'Formato de ISBN inválido.'
                     );
                 }
                 const existingBook = await this.bookRepository.findBookByIsbn(book.isbn);
                 if (existingBook) {
-                    throw new Error('Book isbn already exists.');
+                    throw new Error('ISBN já cadastrado.');
                 }
                 const currentYear = new Date().getFullYear();
 
@@ -38,25 +38,25 @@ export class BookService {
                     book.publicationYear > currentYear
                 ) {
                     throw new Error(
-                        'Publication year must be between 1400 and the current year.'
+                        'O ano de publicação deve estar entre 1400 e o ano atual.'
                     );
                 }
 
                 if (book.totalQuantity <= 0) {
-                    throw new Error('Book total quantity must be greater than zero.');
+                    throw new Error('A quantidade total deve ser maior que zero.');
                 }
                 if (book.availableQuantity < 0) {
-                    throw new Error('Available quantity cannot be negative.');
+                    throw new Error('A quantidade disponível não pode ser negativa.');
                 }
                 if (book.availableQuantity > book.totalQuantity) {
-                    throw new Error('Available quantity cannot exceed total quantity.');
+                    throw new Error('A quantidade disponível não pode ser maior que a quantidade total.');
                 }
 
                 if (book.authorId <= 0) {
-                    throw new Error('Invalid author id.');
+                    throw new Error('ID do autor inválido.');
                 }
                 if (book.publisherId <= 0) {
-                    throw new Error('Invalid publisher id.');
+                    throw new Error('ID da editora inválido.');
                 }
 
                 const author =
@@ -64,160 +64,119 @@ export class BookService {
         .findAuthorById(book.authorId);
 
                 if (!author) {
-                    throw new Error('Author not found.');
+                    throw new Error('Autor não encontrado.');
                 }
                 const publisher =
     await this.publisherRepository
         .findPublisherById(book.publisherId);
 
                 if (!publisher) {
-                    throw new Error('Publisher not found.');
+                    throw new Error('Editora não encontrada.');
                 }
 
                 await this.bookRepository.createBook(book);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error creating book:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while creating book.');
-        }
     }
 
     public async listBooks (): Promise<Book[]> {
-        try {
             return await this.bookRepository.listBooks();
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error listing books:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while listing books.');
-        }
     }
 
     public async findBookById (id: number): Promise<Book | null> {
-        try {
                 if (id <= 0) {
-                    throw new Error('Invalid book id.');
+                    throw new Error('ID do livro inválido.');
                 }
                 return await this.bookRepository.findBookById(id);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding  book by id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding book.');
-        }
     }
+
     public async updateBook (book: Book): Promise<void> {
-        try {
                 if (book.id <= 0) {
-                    throw new Error('Invalid book id.');
+                    throw new Error('ID do livro inválido.');
                 }
 
                 const existingBookId = await this.bookRepository.findBookById(book.id);
                 if (!existingBookId) {
-                    throw new Error('Book id not found.');
+                    throw new Error('Livro não encontrado.');
 
                 }
 
                 if (!book.title.trim()) {
-                    throw new Error('Book title is required.');
+                    throw new Error('Título do livro é obrigatório.');
                     
                 }
                 if (book.title.trim().length <3) {
-                    throw new Error('Book title must contain at least 3 characters.');
+                    throw new Error('O título do livro deve conter pelo menos 3 caracteres.');
                 }
                 if (!book.isbn.trim()) {
 
                     throw new Error(
-                        'Book ISBN is required.'
+                        'ISBN é obrigatório.'
                     );
                 }
                 const isbnRegex =
                     /^(?:\d{10}|\d{13})$/;
                 if (!isbnRegex.test(book.isbn.trim())) {
                     throw new Error(
-                        'Invalid ISBN format.'
+                        'Formato de ISBN inválido.'
                     );
                 }
                 const existingBook = await this.bookRepository.findBookByIsbn(book.isbn);
                 if (existingBook && existingBook.id !== book.id) {
-                    throw new Error('Book isbn already exists.');
+                    throw new Error('ISBN já cadastrado.');
 
                 }
                 if (book.publicationYear < 1400 || book.publicationYear > new Date().getFullYear()) {
-                    throw new Error('Publication year must be between 1400 and the current year.');
+                    throw new Error('O ano de publicação deve estar entre 1400 e o ano atual.');
                 }
                 if (book.totalQuantity <= 0) {
-                    throw new Error('Book total quantity must be greater than zero.');
+                    throw new Error('A quantidade total deve ser maior que zero.');
                 }
                 if (book.availableQuantity < 0) {
-                    throw new Error('Available quantity cannot be negative.');
+                    throw new Error('A quantidade disponível não pode ser negativa.');
                 }
                 if (book.availableQuantity > book.totalQuantity) {
-                    throw new Error('Available quantity cannot exceed total quantity.');
+                    throw new Error('A quantidade disponível não pode ser maior que a quantidade total.');
                 }
 
                 if (book.authorId <= 0) {
-                    throw new Error('Invalid author id.');
+                    throw new Error('ID do autor inválido.');
                 }
                 if (book.publisherId <= 0) {
-                    throw new Error('Invalid publisher id.');
+                    throw new Error('ID da editora inválido.');
                 }
                 const author =
 
                 await this.authorRepository
                     .findAuthorById(book.authorId);
                     if (!author) {
-                        throw new Error('Author not found.');
+                        throw new Error('Autor não encontrado.');
             }
                 const publisher =
                     await this.publisherRepository
                         .findPublisherById(book.publisherId);
 
                 if (!publisher) {
-                    throw new Error('Publisher not found.');
+                    throw new Error('Editora não encontrada.');
                 }
 
                 await this.bookRepository.updateBook(book);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error updating book:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while updating book.');
-        }
     }
 
     public async deleteBook (id: number): Promise<void> {
-        try {
+
                 if (id <= 0) {
-                    throw new Error('Invalid book id.');
+                    throw new Error('ID do livro inválido.');
                 }              
 
                 const existingBook = await this.bookRepository.findBookById(id);
                 if (!existingBook) {
-                    throw new Error('Book not found.');
+                    throw new Error('Livro não encontrado.');
 
                 }
                 const activeLoans = await this.loanRepository.findActiveLoansByBookId(id);
                 if (activeLoans.length > 0) {
-                    throw new Error('Book cannot be deleted because it has active loans.');
+                    throw new Error('Não é possível remover o livro porque existem empréstimos ativos vinculados a ele.');
                 }
                 await this.bookRepository.deleteBook(id);
 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error deleting book:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while deleting book.');
-        }
     }
 }

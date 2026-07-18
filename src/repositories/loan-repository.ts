@@ -24,10 +24,10 @@ export class LoanRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating loan:', error);
+                console.error('Erro ao cadastrar o empréstimo:', error);
                 throw error;
             }
-            throw new Error ('Uknown error while creating loan.');
+            throw new Error ('Erro desconhecido ao cadastrar o empréstimo.');
         }
     }
     public async listLoans (): Promise<Loan[]> {
@@ -51,10 +51,10 @@ export class LoanRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error listing loans:', error);
+            console.error('Erro ao listar os empréstimos:', error);
             throw error;
         }
-        throw new Error ('Uknown error while listing loans.');
+        throw new Error ('Erro desconhecido ao listar os empréstimos.');
     }
 }
 
@@ -81,10 +81,10 @@ export class LoanRepository {
 
         } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding loan by id:', error);
+            console.error('Erro ao localizar o empréstimo pelo ID:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding loan.');
+        throw new Error ('Erro desconhecido ao localizar o empréstimo.');
     }
 }
     public async findLoanByClientId (clientId: number): Promise<Loan[]> {
@@ -107,10 +107,10 @@ export class LoanRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding loan by client id:', error);
+            console.error('Erro ao localizar empréstimos pelo ID do cliente:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding loan.');
+        throw new Error ('Erro desconhecido ao localizar os empréstimos do cliente.');
     }
 }
 
@@ -134,10 +134,10 @@ export class LoanRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding loan by client id:', error);
+            console.error('Erro ao localizar empréstimos ativos do cliente:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding loan.');
+        throw new Error ('Erro desconhecido ao localizar os empréstimos ativos do cliente.');
     }
 }
 
@@ -161,10 +161,10 @@ export class LoanRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding loan by book id:', error);
+            console.error('Erro ao localizar empréstimos ativos do livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding loan.');
+        throw new Error ('Erro desconhecido ao localizar os empréstimos ativos do livro.');
     }
 }
     public async returnLoan (loanId: number, returnDate: Date): Promise<void> {
@@ -186,10 +186,10 @@ export class LoanRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error updating loan:', error);
+            console.error('Erro ao registrar a devolução do empréstimo:', error);
             throw error;
         }
-        throw new Error ('Uknown error while updating loan.');
+        throw new Error ('Erro desconhecido ao registrar a devolução do empréstimo.');
     }
 }
 }

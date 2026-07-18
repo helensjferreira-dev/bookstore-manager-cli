@@ -7,80 +7,52 @@ export class CategoryService {
     }
 
     public async createCategory (category: Category): Promise<void> {
-        try {
+
                 if (!category.name.trim()) {
-                    throw new Error('Category name is required.');
+                    throw new Error('Nome da categoria é obrigatório.');
                     
                 }
                 if (category.name.trim().length < 3) {
-                    throw new Error('Category name must contain at least 3 characters.');
+                    throw new Error('O nome da categoria deve conter pelo menos 3 caracteres.');
                 }
                 const existingCategory = await this.categoryRepository.findCategoryByName(category.name);
                 if (existingCategory) {
                     throw new Error(
-                        'Category already exists.'
+                        'Categoria já cadastrada.'
                     );
                 }
                 await this.categoryRepository.createCategory(category);
-
-
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error creating category:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while creating category.');
-        }
     }
 
     public async listCategories (): Promise<Category[]> {
-        try {
-            return await this.categoryRepository.listCategories();
 
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error listing categories:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while listing categories.');
-        }
+            return await this.categoryRepository.listCategories();
     }
 
     public async findCategoryById (id: number): Promise<Category | null> {
-        try {
                 if (id <= 0) {
-                    throw new Error('Invalid category id.');
+                    throw new Error('ID da categoria inválido.');
                 }
                 return await this.categoryRepository.findCategoryById(id);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error finding  category by id:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while finding category.');
-        }
     }
+
     public async updateCategory(
         category: Category
     ): Promise<void> {
 
-        try {
-
             if (category.id <= 0) {
-                throw new Error('Invalid category id.');
+                throw new Error('ID da categoria inválido.');
             }
 
             if (!category.name.trim()) {
                 throw new Error(
-                    'Category name is required.'
+                    'Nome da categoria é obrigatório.'
                 );
             }
 
             if (category.name.trim().length < 3) {
                 throw new Error(
-                    'Category name must contain at least 3 characters.'
+                    'O nome da categoria deve conter pelo menos 3 caracteres.'
                 );
             }
 
@@ -93,7 +65,7 @@ export class CategoryService {
                 existingCategoryName.id !== category.id
             ) {
                 throw new Error(
-                    'Category already exists.'
+                    'Categoria já cadastrada.'
                 );
             }
 
@@ -103,66 +75,43 @@ export class CategoryService {
 
             if (!existingCategory) {
                 throw new Error(
-                    'Category not found.'
+                    'Categoria não encontrada.'
                 );
             }
 
             await this.categoryRepository
                 .updateCategory(category);
-
-        } catch (error) {
-
-            if (error instanceof Error) {
-                console.error(
-                    'Error updating category:',
-                    error
-                );
-                throw error;
-            }
-
-            throw new Error(
-                'Unknown error while updating category.'
-            );
-        }
     }
+
     public async deleteCategory (id: number): Promise<void> {
-        try {
+
                 if (id <= 0) {
-                    throw new Error('Invalid category id.');
+                    throw new Error('ID da categoria inválido.');
                 }              
 
                 const existingCategory = await this.categoryRepository.findCategoryById(id);
                 if (!existingCategory) {
-                    throw new Error('Category not found.');
+                    throw new Error('Categoria não encontrada.');
 
                 }
                 const isAssigned = await this.categoryRepository.hasBooksAssigned(id);
                 if (isAssigned) {
-                    throw new Error('Category cannot be deleted because it is assigned to books.');
+                    throw new Error('Não é possível remover a categoria porque ela está vinculada a livros.');
                 }
                 await this.categoryRepository.deleteCategory(id);
-
-        } catch (error) {
-            if (error instanceof Error) {
-                console.error('Error deleting category:', error);
-                throw error;
-            }
-            throw new Error('Unknown error while deleting category.');
-        }
     }
+
     public async assignCategoryToBook(
     bookId: number,
     categoryId: number
 ): Promise<void> {
 
-    try {
-
         if (bookId <= 0) {
-            throw new Error('Invalid book id.');
+            throw new Error('ID do livro inválido.');
         }
 
         if (categoryId <= 0) {
-            throw new Error('Invalid category id.');
+            throw new Error('ID da categoria inválido.');
         }
 
         const category =
@@ -170,7 +119,7 @@ export class CategoryService {
                 .findCategoryById(categoryId);
 
         if (!category) {
-            throw new Error('Category not found.');
+            throw new Error('Categoria não encontrada.');
         }
 
         await this.categoryRepository
@@ -178,93 +127,52 @@ export class CategoryService {
                 bookId,
                 categoryId
             );
-
-    } catch (error) {
-
-        if (error instanceof Error) {
-            console.error(
-                'Error assigning category to book:',
-                error
-            );
-            throw error;
-        }
-
-        throw new Error(
-            'Unknown error while assigning category to book.'
-        );
-    }
 }
+
     public async removeCategoryFromBook(
     bookId: number,
     categoryId: number
 ): Promise<void> {
-    try {
+
         if (bookId <= 0) {
-    throw new Error('Invalid book id.');
+    throw new Error('ID do livro inválido.');
 }
 
         if (categoryId <= 0) {
-            throw new Error('Invalid category id.');
+            throw new Error('ID da categoria inválido.');
         }
         const category =
             await this.categoryRepository
                 .findCategoryById(categoryId);
 
         if (!category) {
-            throw new Error('Category not found.');
+            throw new Error('Categoria não encontrada.');
         }
         const categories =
     await this.categoryRepository
         .listCategoriesByBook(bookId);
         if (categories.length <= 1) {
     throw new Error(
-        'A book must have at least one category.'
+        'Um livro deve possuir pelo menos uma categoria.'
     );
-};
-
+}
 
         await this.categoryRepository
     .removeCategoryFromBook(
         bookId,
         categoryId
     );
-
-    } catch (error) {
-        if (error instanceof Error) {
-            console.error('Error removing category from book:', error);
-            throw error;
-        }
-        throw new Error ('Unknown error while removing category from book.');
-    }    
-
 }
     public async listCategoriesByBook(
     bookId: number
 ): Promise<Category[]> {
 
-    try {
-
         if (bookId <= 0) {
-            throw new Error('Invalid book id.');
+            throw new Error('ID do livro inválido.');
         }
 
         return await this.categoryRepository
             .listCategoriesByBook(bookId);
-
-    } catch (error) {
-
-        if (error instanceof Error) {
-            console.error(
-                'Error listing categories by book:',
-                error
-            );
-            throw error;
-        }
-
-        throw new Error(
-            'Unknown error while listing categories by book.'
-        );
-    }
 }   
 
 }

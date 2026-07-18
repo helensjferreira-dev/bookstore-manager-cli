@@ -18,10 +18,10 @@ export class CategoryRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating category:', error);
+                console.error('Erro ao cadastrar a categoria:', error);
                 throw error;
             }
-            throw new Error ('Uknown error while creating category.');
+            throw new Error ('Erro desconhecido ao cadastrar a categoria.');
         }
     }
     public async listCategories (): Promise<Category[]> {
@@ -41,10 +41,10 @@ export class CategoryRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error listing category:', error);
+            console.error('Erro ao listar as categorias:', error);
             throw error;
         }
-        throw new Error ('Uknown error while listing category.');
+        throw new Error ('Erro desconhecido ao listar as categorias.');
     }
 }
 
@@ -67,10 +67,10 @@ export class CategoryRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding  category by id:', error);
+            console.error('Erro ao localizar a categoria pelo ID:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding category.');
+        throw new Error ('Erro desconhecido ao localizar a categoria.');
     }
 }
     public async findCategoryByName (name: string): Promise<Category | null> {
@@ -92,10 +92,10 @@ export class CategoryRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding  category by name:', error);
+            console.error('Erro ao localizar a categoria pelo nome:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding category by name.');
+        throw new Error ('Erro desconhecido ao localizar a categoria pelo nome.');
     }
 }
     public async updateCategory (category: Category): Promise<void> {
@@ -117,10 +117,10 @@ export class CategoryRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error updating category:', error);
+            console.error('Erro ao atualizar a categoria:', error);
             throw error;
         }
-        throw new Error ('Uknown error while updating category.');
+        throw new Error ('Erro desconhecido ao atualizar a categoria.');
     }
 }
 
@@ -134,10 +134,10 @@ export class CategoryRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error deleting category:', error);
+            console.error('Erro ao remover a categoria:', error);
             throw error;
         }
-        throw new Error ('Uknown error while deleting category.');
+        throw new Error ('Erro desconhecido ao remover a categoria.');
     }
 }
 public async assignCategoryToBook (
@@ -157,10 +157,10 @@ public async assignCategoryToBook (
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error assigning category to book:', error);
+            console.error('Erro ao associar a categoria ao livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while assigning category to book.');
+        throw new Error ('Erro desconhecido ao associar a categoria ao livro.');
     }
     
 }
@@ -186,14 +186,14 @@ public async hasBooksAssigned(
 
         if (error instanceof Error) {
             console.error(
-                'Error checking category assignment:',
+                'Erro ao verificar vínculo da categoria:',
                 error
             );
             throw error;
         }
 
         throw new Error(
-            'Unknown error while checking category assignment.'
+            'Erro desconhecido ao verificar vínculo da categoria.'
         );
     }
 }
@@ -213,10 +213,10 @@ public async removeCategoryFromBook (
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error removing category from book:', error);
+            console.error('Erro ao remover a categoria do livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while removing category from book.');
+        throw new Error ('Erro desconhecido ao remover a categoria do livro.');
     }
 
 }
@@ -242,10 +242,10 @@ public async listCategoriesByBook (
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error listing categories by book:', error);
+            console.error('Erro ao listar as categorias do livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while listing categories by book.');
+        throw new Error ('Erro desconhecido ao listar as categorias do livro.');
     }
 
 }

@@ -28,10 +28,10 @@ export class BookRepository {
 
         } catch (error) {
             if (error instanceof Error) {
-                console.error('Error creating book:', error);
+                console.error('Erro ao cadastrar o livro:', error);
                 throw error;
             }
-            throw new Error ('Uknown error while creating book.');
+            throw new Error ('Erro desconhecido ao cadastrar o livro.');
         }
     }
     public async listBooks (): Promise<Book[]> {
@@ -56,10 +56,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error listing books:', error);
+            console.error('Erro ao listar os livros:', error);
             throw error;
         }
-        throw new Error ('Uknown error while listing books.');
+        throw new Error ('Erro desconhecido ao listar os livros.');
     }
 }
 
@@ -87,10 +87,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding book by id:', error);
+            console.error('Erro ao localizar o livro pelo ID:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding book.');
+        throw new Error ('Erro desconhecido ao localizar o livro.');
     }
 }
     public async findBookByIsbn (isbn: string): Promise<Book | null> {
@@ -117,10 +117,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding book by isbn:', error);
+            console.error('Erro ao localizar o livro pelo ISBN:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding book.');
+        throw new Error ('Erro desconhecido ao localizar o livro.');
     }
 }
 
@@ -146,10 +146,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding book by author id:', error);
+            console.error('Erro ao localizar livros pelo ID do autor:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding book.');
+        throw new Error ('Erro desconhecido ao localizar os livros do autor.');
     }
         
     }
@@ -175,10 +175,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error finding book by publisher id:', error);
+            console.error('Erro ao localizar livros pelo ID da editora:', error);
             throw error;
         }
-        throw new Error ('Uknown error while finding book.');
+        throw new Error ('Erro desconhecido ao localizar os livros da editora.');
     }   
     }
 
@@ -201,14 +201,14 @@ export class BookRepository {
 
             if (error instanceof Error) {
                 console.error(
-                    'Error decreasing book quantity:',
+                    'Erro ao reduzir a quantidade disponível do livro:',
                     error
                 );
                 throw error;
             }
 
             throw new Error(
-                'Unknown error while decreasing book quantity.'
+                'Erro desconhecido ao reduzir a quantidade disponível do livro.'
             );
         }
     }
@@ -231,14 +231,14 @@ export class BookRepository {
 
         if (error instanceof Error) {
             console.error(
-                'Error increasing book quantity:',
+                'Erro ao aumentar a quantidade disponível do livro:',
                 error
             );
             throw error;
         }
 
         throw new Error(
-            'Unknown error while increasing book quantity.'
+            'Erro desconhecido ao aumentar a quantidade disponível do livro.'
         );
     }
 }
@@ -271,10 +271,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error updating book:', error);
+            console.error('Erro ao atualizar o livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while updating book.');
+        throw new Error ('Erro desconhecido ao atualizar o livro.');
     }
 }
     public async deleteBook (id: number): Promise<void> {
@@ -287,10 +287,10 @@ export class BookRepository {
 
     } catch (error) {
         if (error instanceof Error) {
-            console.error('Error deleting book:', error);
+            console.error('Erro ao remover o livro:', error);
             throw error;
         }
-        throw new Error ('Uknown error while deleting book.');
+        throw new Error ('Erro desconhecido ao remover o livro.');
     }
 }
 }
