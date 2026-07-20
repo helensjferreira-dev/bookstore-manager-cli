@@ -93,12 +93,26 @@ export async function askDate(
     );
   }
 
-  const date = new Date(input);
+  const parts = input.split('/');
+
+  if (parts.length !== 3) {
+      throw new Error(
+          'Data inválida.'
+      );
+  }
+
+  const [day, month, year] = parts;
+
+  const date = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day)
+  );
 
   if (isNaN(date.getTime())) {
-    throw new Error(
-      'Data inválida.'
-    );
+      throw new Error(
+          'Data inválida.'
+      );
   }
 
   return date;
@@ -124,4 +138,48 @@ export async function askYear(
   }
 
   return year;
+}
+// ISBN
+
+export async function askISBN(
+    question: string
+): Promise<string> {
+
+    const isbn =
+        await askInput(question);
+
+    const isbnRegex =
+        /^(?:\d{10}|\d{13})$/;
+
+    if (!isbnRegex.test(isbn.trim())) {
+        throw new Error(
+            'Formato de ISBN inválido.'
+        );
+    }
+
+    return isbn.trim();
+}
+
+// CPF
+export async function askCpf(
+  question: string
+): Promise<string> {
+
+  const input = await askInput(question);
+
+  const cpf = input.replace(/\D/g, '');
+
+  if (cpf.length !== 11) {
+      throw new Error(
+          'CPF deve conter exatamente 11 dígitos.'
+      );
+  }
+
+  if (/^(\d)\1{10}$/.test(cpf)) {
+      throw new Error(
+          'CPF inválido.'
+      );
+  }
+
+  return cpf;
 }

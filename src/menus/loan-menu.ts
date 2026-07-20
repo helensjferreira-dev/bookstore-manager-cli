@@ -47,9 +47,7 @@ export async function showLoanMenu(): Promise<void> {
                         ID: book.id,
                         Título: book.title,
                         ISBN: book.isbn,
-                        Ano: book.publicationYear,
-                        'ID Autor': book.authorId,
-                        'ID Editora': book.publisherId
+                        Ano: book.publicationYear
                     })
                 );
 
@@ -155,9 +153,17 @@ export async function showLoanMenu(): Promise<void> {
 ID: ${loan.id}
 ID do Livro: ${loan.bookId}
 ID do Cliente: ${loan.clientId}
-Data para devolução: ${loan.dueDate}
-Devolvido em: ${loan.returnDate}
-Situação: ${loan.status}
+Data para devolução: ${formatDate(loan.dueDate)}
+Devolvido em: ${
+    loan.returnDate
+        ? formatDate(loan.returnDate)
+        : '-'
+}
+Situação: ${
+    loan.status === 'ACTIVE'
+        ? 'Ativo'
+        : 'Devolvido'
+}
 
 ========================================
 `);
@@ -243,11 +249,7 @@ Situação: ${loan.status}
                 const formattedClients = clients.map(
                     (client) => ({
                         ID: client.id,
-                        Nome: client.name,
-                        CPF: client.cpf,
-                        Email: client.email,
-                        Telefone: client.phone,
-                        Nascimento: formatDate(client.birthDate)
+                        Nome: client.name
                     })
                 );
 

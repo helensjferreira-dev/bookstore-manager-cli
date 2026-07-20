@@ -1,6 +1,7 @@
 import { PublisherRepository } from "../repositories/publisher-repository.js";
 import { BookRepository } from "../repositories/book-repository.js";
 import type { Publisher } from "../models/publisher.js";
+import { toTitleCase } from "../utils/format-helper.js";
 
 export class PublisherService {
     constructor (
@@ -9,6 +10,24 @@ export class PublisherService {
         }
 
         public async createPublisher(publisher: Publisher): Promise<void> {
+
+            publisher.name =
+                toTitleCase(publisher.name);
+
+            publisher.city =
+                publisher.city
+                    ? toTitleCase(publisher.city)
+                    : '';
+
+            publisher.email =
+                publisher.email
+                    ? publisher.email.trim().toLowerCase()
+                    : '';
+
+            publisher.website =
+                    publisher.website
+                    ? publisher.website.trim().toLowerCase()
+                    : '';
 
             if (!publisher.name.trim()) {
                 throw new Error('Nome da editora é obrigatório.');
@@ -58,6 +77,24 @@ export class PublisherService {
         }
 
         public async updatePublisher (publisher: Publisher): Promise<void> {
+            
+            publisher.name =
+                toTitleCase(publisher.name);
+
+            publisher.city =
+                publisher.city
+                    ? toTitleCase(publisher.city)
+                    : '';
+
+            publisher.email =
+                publisher.email
+                    ? publisher.email.trim().toLowerCase()
+                    : '';
+
+            publisher.website =
+                    publisher.website
+                    ? publisher.website.trim().toLowerCase()
+                    : '';
 
             if (publisher.id <= 0) {
                 throw new Error('ID da editora inválido.');

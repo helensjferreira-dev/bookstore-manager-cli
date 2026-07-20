@@ -268,7 +268,7 @@ Descrição: ${category.description ?? '-'}
                     console.log('\n⚠️ Nenhuma categoria cadastrada.');
                     break;
                 }
-                console.log('\n🏷️ Categorias disponíveis:');                
+                console.log('\n🏷️  Categorias disponíveis:');                
                 const formattedCategories = categories.map(
                     category => ({
                         ID: category.id,
@@ -354,7 +354,7 @@ Descrição: ${category.description ?? '-'}
                     );
                     break;
                 }
-                console.log('\n🏷️ Categorias do livro:');
+                console.log('\n🏷️  Categorias do livro:');
                 const formattedCategories = categories.map(
                     (category) => ({
                         ID: category.id,

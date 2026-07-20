@@ -1,7 +1,7 @@
 import { authorController, bookController, publisherController, categoryController } from "../config/dependencies.js";
 import type { Book } from "../models/book.js";
 import { rl } from "../utils/readline-util.js";
-import { askInput, askYear, askPositiveInteger,  OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askYear, askPositiveInteger, askISBN, OperationCancelledError } from "../utils/input-helper.js";
 
 
 export async function showBookMenu(): Promise<void> {
@@ -34,7 +34,7 @@ export async function showBookMenu(): Promise<void> {
                 const title = await askInput(
                 'Título do Livro: '
                 );
-                const isbn = await askInput(
+                const isbn = await askISBN(
                     'Código ISBN: '
                 );
                 const publicationYear = await askYear(
@@ -54,7 +54,14 @@ export async function showBookMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📚 Autores disponíveis:');
-                console.table(authors);
+                const formattedAuthors = authors.map(
+                    author => ({
+                        ID: author.id,
+                        Nome: author.name
+                    })
+                );
+
+                console.table(formattedAuthors);
                 const authorId = await askPositiveInteger(
                     'Informe o ID do autor: '
                 );
@@ -193,9 +200,7 @@ export async function showBookMenu(): Promise<void> {
                         ISBN: book.isbn,
                         Ano: book.publicationYear,
                         'Qtd. Total': book.totalQuantity,
-                        'Qtd. Disponível': book.availableQuantity,
-                        'ID Autor': book.authorId,
-                        'ID Editora': book.publisherId
+                        'Qtd. Disponível': book.availableQuantity
                     })
                 );
 
@@ -274,7 +279,7 @@ ID da Editora: ${book.publisherId}
                 }
 
                 const title = await askInput('Novo título: ');
-                const isbn = await askInput(
+                const isbn = await askISBN(
                     'Novo ISBN: '
                 );
                 const publicationYear = await askYear(

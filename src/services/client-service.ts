@@ -1,6 +1,7 @@
 import { ClientRepository } from '../repositories/client-repository.js';
 import { LoanRepository } from '../repositories/loan-repository.js';
-import type { Client } from '../models/client.js'; 
+import type { Client } from '../models/client.js';
+import { toTitleCase } from '../utils/format-helper.js';
 
 
 export class ClientService {
@@ -9,6 +10,9 @@ export class ClientService {
     }
 
     public async createClient (client: Client): Promise<void> {
+
+                client.name = toTitleCase(client.name);
+                client.email = client.email.trim().toLowerCase();
 
                 if (!client.name.trim()) {
                     throw new Error('Nome do cliente é obrigatório.');
@@ -124,7 +128,8 @@ export class ClientService {
     }
 
     public async updateClient (client: Client): Promise<void> {
-
+        
+            client.name = toTitleCase(client.name);
             if (client.id <= 0) {
                     throw new Error('ID do cliente inválido.');
                 }

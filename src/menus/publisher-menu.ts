@@ -41,7 +41,7 @@ export async function showPublisherMenu(): Promise<void> {
                     'E-mail: '
                 );
                 const phone = await askInput(
-                    'Telefone: '
+                    'Telefone com DDD (10 ou 11 dígitos): '
                 );
                 const website = await askInput(
                     'Site: '
@@ -160,7 +160,7 @@ Site: ${publisher.website ?? '-'}
                     'Novo e-mail: '
                 );
                 const phone = await askInput(
-                    'Novo telefone: '
+                    'Novo telefone com DDD (10 ou 11 dígitos): '
                 );
                 const website = await askInput(
                     'Novo site: '

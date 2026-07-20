@@ -1,7 +1,7 @@
 import { clientController } from "../config/dependencies.js";
 import type { Client } from "../models/client.js"; 
 import { rl } from "../utils/readline-util.js";
-import { askInput, askPositiveInteger, askDate, OperationCancelledError } from "../utils/input-helper.js";
+import { askInput, askPositiveInteger, askDate, askCpf, OperationCancelledError } from "../utils/input-helper.js";
 import { formatDate } from "../utils/format-helper.js";
 
 export async function showClientMenu(): Promise<void> {
@@ -36,17 +36,17 @@ export async function showClientMenu(): Promise<void> {
                 const name = await askInput(
                 'Informe o nome do cliente: '
                 );
-                const cpf = await askInput(
+                const cpf = await askCpf(
                     'Informe o CPF: '
                 );
                 const email = await askInput(
                     'Informe o e-mail: '
                 );
                 const phone = await askInput(
-                    'Informe o telefone: '
+                    'Informe o telefone com DDD (10 OU 11 dígitos): '
                 );
                 const birthDate = await askDate(
-                    'Informe a data de nascimento: '
+                    'Informe a data de nascimento (dd/mm/aaaa): '
                 );
 
                 await clientController.createClient({
@@ -125,7 +125,9 @@ Nome: ${client.name}
 CPF: ${client.cpf}
 E-mail: ${client.email}
 Telefone: ${client.phone}
-Data de Nascimento: ${client.birthDate}
+Data de Nascimento: ${formatDate(client.birthDate)}
+
+========================================
 `)
                 
             } catch(error) {
@@ -144,7 +146,7 @@ Data de Nascimento: ${client.birthDate}
         case '4':
             try {
 
-                const cpf = await askInput(
+                const cpf = await askCpf(
                         'Informe o CPF: '
                 );
 
@@ -164,7 +166,7 @@ Nome: ${client.name}
 CPF: ${client.cpf}
 E-mail: ${client.email}
 Telefone: ${client.phone}
-Data de Nascimento: ${client.birthDate}
+Data de Nascimento: ${formatDate(client.birthDate)}
 
 ========================================
 `)
@@ -198,17 +200,17 @@ Data de Nascimento: ${client.birthDate}
                 }
 
                 const name = await askInput('Novo nome: ');
-                const cpf = await askInput(
+                const cpf = await askCpf(
                     'Novo CPF: '
                 );
                 const email = await askInput(
                     'Novo e-mail: '
                 );
                 const phone = await askInput(
-                    'Novo telefone: '
+                    'Novo telefone com DDD (10 ou 11 dígitos): '
                 );
                 const birthDate = await askDate(
-                    'Nova data de Nascimento: '
+                    'Nova data de nascimento (dd/mm/aaaa): '
                 );
 
                 await clientController.updateClient({

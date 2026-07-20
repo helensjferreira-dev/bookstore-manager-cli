@@ -75,12 +75,7 @@ export async function showAuthorMenu(): Promise<void> {
                 const formattedAuthors = authors.map(author => ({
                     ID: author.id,
                     Nome: author.name,
-                    Nacionalidade: author.nationality,
-                    Biografia: author.biography
-                        ? author.biography.length > 50
-                            ? `${author.biography.slice(0, 50)}...`
-                            : author.biography
-                        : '-'
+                    Nacionalidade: author.nationality
                 }));
 
                 console.table(formattedAuthors);
@@ -156,7 +151,7 @@ Biografia: ${author.biography ?? '-'}
                     'Nova nacionalidade: '
                 );
                 const biography = await askInput(
-                    'Nova Biografia: '
+                    'Nova biografia: '
                 );   
 
                 await authorController.updateAuthor({

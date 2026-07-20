@@ -1,5 +1,6 @@
 import { CategoryRepository } from '../repositories/category-repository.js';
 import type { Category } from '../models/category.js';
+import { toTitleCase } from '../utils/format-helper.js';
 
 export class CategoryService {
     constructor (private readonly categoryRepository: CategoryRepository) {
@@ -7,6 +8,8 @@ export class CategoryService {
     }
 
     public async createCategory (category: Category): Promise<void> {
+
+                category.name = toTitleCase(category.name);              
 
                 if (!category.name.trim()) {
                     throw new Error('Nome da categoria é obrigatório.');
@@ -39,6 +42,8 @@ export class CategoryService {
     public async updateCategory(
         category: Category
     ): Promise<void> {
+
+            category.name = toTitleCase(category.name);
 
             if (category.id <= 0) {
                 throw new Error('ID da categoria inválido.');
@@ -77,7 +82,7 @@ export class CategoryService {
                 throw new Error(
                     'Categoria não encontrada.'
                 );
-            }
+            }          
 
             await this.categoryRepository
                 .updateCategory(category);
@@ -120,6 +125,21 @@ export class CategoryService {
 
         if (!category) {
             throw new Error('Categoria não encontrada.');
+        }
+        const categories =
+    await this.categoryRepository
+        .listCategoriesByBook(bookId);
+
+        const alreadyAssigned =
+            categories.some(
+                category =>
+                    category.id === categoryId
+            );
+
+        if (alreadyAssigned) {
+            throw new Error(
+                'Esta categoria já está associada ao livro.'
+            );
         }
 
         await this.categoryRepository

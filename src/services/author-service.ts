@@ -2,6 +2,7 @@
 import { AuthorRepository } from '../repositories/author-repository.js';
 import { BookRepository } from '../repositories/book-repository.js';
 import type  { Author } from '../models/author.js';
+import { toTitleCase } from '../utils/format-helper.js';
 
 export class AuthorService {
     constructor (
@@ -10,6 +11,9 @@ export class AuthorService {
 
         }
     public async createAuthor (author: Author): Promise<void> {
+
+            author.name = toTitleCase(author.name);
+            author.nationality = toTitleCase(author.nationality);
 
             if (!author.name.trim()) {
                 throw new Error('Nome do autor é obrigatório.');
@@ -46,6 +50,10 @@ export class AuthorService {
     }
 
     public async updateAuthor (author: Author): Promise<void> {
+        
+            author.name = toTitleCase(author.name);
+            author.nationality = toTitleCase(author.nationality);
+
             if (author.id <= 0) {
                 throw new Error('ID do autor inválido.');
 }
@@ -70,6 +78,7 @@ export class AuthorService {
             if (!existingAuthor) {
                 throw new Error('Autor não encontrado.');
             }
+                        
             await this.authorRepository.updateAuthor(author);
 
     }
