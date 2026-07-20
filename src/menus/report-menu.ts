@@ -1,5 +1,6 @@
 import { rl } from "../utils/readline-util.js";
 import { reportController } from "../config/dependencies.js";
+import { formatDate } from "../utils/format-helper.js";
 
 export async function showReportMenu(): Promise<void> {
     let option = '';
@@ -49,7 +50,15 @@ export async function showReportMenu(): Promise<void> {
                 }
 
                 console.log('\n📚 Inventário da Biblioteca:');
-                console.table(libraryInventory);
+                const formattedLibraryInventory =
+                    libraryInventory.map(item => ({
+                        Título: item.title,
+                        'Qtd. Total': item.totalQuantity,
+                        Disponível: item.availableQuantity,
+                        Emprestados: item.borrowedQuantity
+                    }));
+
+                console.table(formattedLibraryInventory);
 
             } catch(error) {
                 if (error instanceof Error) {
@@ -68,7 +77,14 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📚 Livros disponíveis para empréstimo:');
-                console.table(availableBooks);
+                const formattedAvailableBooks =
+                    availableBooks.map(book => ({
+                        Título: book.title,
+                        Disponível: book.availableQuantity,
+                        'Qtd. Total': book.totalQuantity
+                    }));
+
+                console.table(formattedAvailableBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
@@ -87,7 +103,14 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📚 Livros atualmente emprestados:');
-                console.table(borrowedBooks);
+                const formattedBorrowedBooks =
+                    borrowedBooks.map(book => ({
+                        Livro: book.bookTitle,
+                        Cliente: book.clientName,
+                        Vencimento: formatDate(book.dueDate)
+                    }));
+
+                console.table(formattedBorrowedBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
@@ -107,7 +130,13 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📚 Livros mais emprestados:');
-                console.table(mostBorrowedBooks);
+                const formattedMostBorrowedBooks =
+                    mostBorrowedBooks.map(book => ({
+                        Livro: book.bookTitle,
+                        Empréstimos: Number(book.totalLoans)
+                    }));
+
+                console.table(formattedMostBorrowedBooks);
 
             } catch(error) {
                 if (error instanceof Error) {
@@ -127,7 +156,19 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📖 Empréstimos ativos:');
-                console.table(activeLoans);
+                const formattedActiveLoans =
+                    activeLoans.map(loan => ({
+                        ID: loan.loanId,
+                        Livro: loan.bookTitle,
+                        Cliente: loan.clientName,
+                        Vencimento: formatDate(loan.dueDate),
+                        Status:
+                            loan.status === 'ACTIVE'
+                                ? 'Ativo'
+                                : 'Devolvido'
+                    }));
+
+                console.table(formattedActiveLoans);
 
             } catch(error) {
                 if (error instanceof Error) {
@@ -146,7 +187,15 @@ export async function showReportMenu(): Promise<void> {
                     break;
                     } 
                     console.log('\n⏰ Empréstimos em atraso:');
-                    console.table(overdueLoans);
+                    const formattedOverdueLoans =
+                        overdueLoans.map(loan => ({
+                            ID: loan.loanId,
+                            Cliente: loan.clientName,
+                            Livro: loan.bookTitle,
+                            Vencimento: formatDate(loan.dueDate)
+                        }));
+
+                    console.table(formattedOverdueLoans);
 
                 } catch(error) {
                     if (error instanceof Error) {
@@ -166,7 +215,13 @@ export async function showReportMenu(): Promise<void> {
                 }
 
                     console.log('\n📚 Livros por Autor:');
-                    console.table(booksByAuthor);
+                    const formattedBooksByAuthor =
+                        booksByAuthor.map(item => ({
+                            Autor: item.authorName,
+                            Livro: item.bookTitle
+                        }));
+
+                    console.table(formattedBooksByAuthor);
 
                 } catch(error) {
                     if (error instanceof Error) {
@@ -185,7 +240,13 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                     console.log('\n📚 Livros por Categoria:');
-                    console.table(booksByCategory);
+                    const formattedBooksByCategory =
+                        booksByCategory.map(item => ({
+                            Categoria: item.categoryName,
+                            Livro: item.bookTitle
+                        }));
+
+                    console.table(formattedBooksByCategory);
 
                 } catch(error) {
                     if (error instanceof Error) {
@@ -204,7 +265,13 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                     console.log('\n📚 Livros por Editora:');
-                    console.table(booksByPublisher);
+                    const formattedBooksByPublisher =
+                        booksByPublisher.map(item => ({
+                            Editora: item.publisherName,
+                            Livro: item.bookTitle
+                        }));
+
+                    console.table(formattedBooksByPublisher);
 
                 } catch(error) {
                     if (error instanceof Error) {
@@ -223,7 +290,14 @@ export async function showReportMenu(): Promise<void> {
                     break;
                 }
                     console.log('\n👥 Clientes com empréstimos ativos:');
-                    console.table(clientsWithActiveLoans);
+                    const formattedClientsWithActiveLoans =
+                        clientsWithActiveLoans.map(client => ({
+                            Cliente: client.clientName,
+                            'Empréstimos Ativos':
+                                Number(client.activeLoans)
+                        }));
+
+                    console.table(formattedClientsWithActiveLoans);
 
                 } catch(error) {
                     if (error instanceof Error) {

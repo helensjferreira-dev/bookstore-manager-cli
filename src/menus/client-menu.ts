@@ -2,6 +2,7 @@ import { clientController } from "../config/dependencies.js";
 import type { Client } from "../models/client.js"; 
 import { rl } from "../utils/readline-util.js";
 import { askInput, askPositiveInteger, askDate, OperationCancelledError } from "../utils/input-helper.js";
+import { formatDate } from "../utils/format-helper.js";
 
 export async function showClientMenu(): Promise<void> {
     let option = '';
@@ -74,7 +75,19 @@ export async function showClientMenu(): Promise<void> {
                     console.log('\n⚠️ Nenhum cliente cadastrado.');
                     break;
                 }
-                console.table(clients);
+                const formattedClients = clients.map(
+                    (client) => ({
+                        ID: client.id,
+                        Nome: client.name,
+                        CPF: client.cpf,
+                        Email: client.email,
+                        Telefone: client.phone,
+                        Nascimento: formatDate(client.birthDate)
+                    })
+                );
+
+                console.table(formattedClients);
+
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {

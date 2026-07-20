@@ -74,7 +74,15 @@ export async function showPublisherMenu(): Promise<void> {
                     console.log('\n⚠️ Nenhuma editora cadastrada.');
                         break;
                 }
-                console.table(publishers);
+                const formattedPublishers = publishers.map(
+                    (publisher) => ({
+                        ID: publisher.id,
+                        Nome: publisher.name,
+                        Cidade: publisher.city ?? ''
+                    })
+                );
+
+                console.table(formattedPublishers);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -109,10 +117,10 @@ export async function showPublisherMenu(): Promise<void> {
 
 ID: ${publisher.id}
 Nome: ${publisher.name}
-Cidade: ${publisher.city}
-E-mail: ${publisher.email}
-Telefone: ${publisher.phone}
-Site: ${publisher.website}
+Cidade: ${publisher.city ?? '-'}
+E-mail: ${publisher.email ?? '-'}
+Telefone: ${publisher.phone ?? '-'}
+Site: ${publisher.website ?? '-'}
 
 ========================================
 `);

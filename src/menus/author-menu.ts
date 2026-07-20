@@ -3,6 +3,7 @@ import type { Author } from "../models/author.js";
 import { rl } from "../utils/readline-util.js";
 import { askInput, askPositiveInteger,   OperationCancelledError } from "../utils/input-helper.js";
 
+
 export async function showAuthorMenu(): Promise<void> {
     let option = '';
 
@@ -38,9 +39,12 @@ export async function showAuthorMenu(): Promise<void> {
                 const nationality = await askInput(
                     'Nacionalidade: '
                 );
+                const biography = await askInput(
+                    'Biografia: '
+                );                
 
                 await authorController.createAuthor({
-                    name, nationality
+                    name, nationality, biography
                 } as Author);
                 console.log('\n✅ Autor cadastrado com sucesso.');
                 
@@ -68,7 +72,18 @@ export async function showAuthorMenu(): Promise<void> {
                     break;
                 }
 
-                console.table(authors);
+                const formattedAuthors = authors.map(author => ({
+                    ID: author.id,
+                    Nome: author.name,
+                    Nacionalidade: author.nationality,
+                    Biografia: author.biography
+                        ? author.biography.length > 50
+                            ? `${author.biography.slice(0, 50)}...`
+                            : author.biography
+                        : '-'
+                }));
+
+                console.table(formattedAuthors);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -104,6 +119,7 @@ export async function showAuthorMenu(): Promise<void> {
 ID: ${author.id}
 Nome: ${author.name}
 Nacionalidade: ${author.nationality}
+Biografia: ${author.biography ?? '-'}
 
 ========================================
 `)
@@ -139,9 +155,12 @@ Nacionalidade: ${author.nationality}
                 const nationality = await askInput(
                     'Nova nacionalidade: '
                 );
+                const biography = await askInput(
+                    'Nova Biografia: '
+                );   
 
                 await authorController.updateAuthor({
-                    id, name, nationality} as Author);
+                    id, name, nationality, biography} as Author);
                 console.log('\n✅ Autor atualizado com sucesso.');
                 
             } catch(error) {

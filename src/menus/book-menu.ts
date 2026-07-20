@@ -3,6 +3,7 @@ import type { Book } from "../models/book.js";
 import { rl } from "../utils/readline-util.js";
 import { askInput, askYear, askPositiveInteger,  OperationCancelledError } from "../utils/input-helper.js";
 
+
 export async function showBookMenu(): Promise<void> {
     let option = '';
 
@@ -63,7 +64,14 @@ export async function showBookMenu(): Promise<void> {
                 break;
             }
                 console.log('\n🏢 Editoras disponíveis:');
-                console.table(publishers);
+                const formattedPublishers = publishers.map(
+                    publisher => ({
+                        ID: publisher.id,
+                        Nome: publisher.name
+                    })
+                );
+
+                console.table(formattedPublishers);
                 const publisherId = await askPositiveInteger(
                     'Informe o ID da editora: '
                 );
@@ -77,7 +85,14 @@ export async function showBookMenu(): Promise<void> {
                 }
 
                 console.log('\n🏷️ Categorias disponíveis:');
-                console.table(categories);
+                const formattedCategories = categories.map(
+                    category => ({
+                        ID: category.id,
+                        Nome: category.name
+                    })
+                );
+
+                console.table(formattedCategories);
 
                 const totalCategories =
                     await askPositiveInteger(
@@ -171,7 +186,20 @@ export async function showBookMenu(): Promise<void> {
                     );
                     break;
                 }
-                console.table(books);
+                const formattedBooks = books.map(
+                    (book) => ({
+                        ID: book.id,
+                        Título: book.title,
+                        ISBN: book.isbn,
+                        Ano: book.publicationYear,
+                        'Qtd. Total': book.totalQuantity,
+                        'Qtd. Disponível': book.availableQuantity,
+                        'ID Autor': book.authorId,
+                        'ID Editora': book.publisherId
+                    })
+                );
+
+                console.table(formattedBooks);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -266,7 +294,14 @@ ID da Editora: ${book.publisherId}
                     break;
                 }
                 console.log('\n📚 Autores disponíveis:');
-                console.table(authors);
+                const formattedAuthors = authors.map(
+                    author => ({
+                        ID: author.id,
+                        Nome: author.name
+                    })
+                );
+
+                console.table(formattedAuthors);
 
                 const authorId = await askPositiveInteger(
                     'Informe o ID do Autor: '
@@ -277,7 +312,14 @@ ID da Editora: ${book.publisherId}
                 break;
             }
                 console.log('\n🏢 Editoras disponíveis:');
-                console.table(publishers);
+                const formattedPublishers = publishers.map(
+                    publisher => ({
+                        ID: publisher.id,
+                        Nome: publisher.name
+                    })
+                );
+
+                console.table(formattedPublishers);
 
                 const publisherId = await askPositiveInteger(
                     'Informe o ID da editora: '

@@ -74,7 +74,15 @@ export async function showCategoryMenu(): Promise<void> {
                     break;
                 }
 
-                console.table(categories);
+                const formattedCategories = categories.map(
+                    (category) => ({
+                        ID: category.id,
+                        Nome: category.name,
+                        Descrição: category.description ?? ''
+                    })
+                );
+
+                console.table(formattedCategories);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -109,7 +117,7 @@ export async function showCategoryMenu(): Promise<void> {
 
 ID: ${category.id}
 Nome: ${category.name}
-Descrição: ${category.description}
+Descrição: ${category.description ?? '-'}
 
 ========================================
 `)
@@ -201,7 +209,14 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n🏷️ Categorias disponíveis:');                
-                console.table(categories);
+                const formattedCategories = categories.map(
+                    category => ({
+                        ID: category.id,
+                        Nome: category.name
+                    })
+                );
+
+                console.table(formattedCategories);
 
                 const categoryId = await askPositiveInteger(
                     'Informe o ID da categoria: '
@@ -212,7 +227,18 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n📚 Livros disponíveis:');
-                console.table(books);                
+                const formattedBooks = books.map(
+                    (book) => ({
+                        ID: book.id,
+                        Título: book.title,
+                        ISBN: book.isbn,
+                        Ano: book.publicationYear,
+                        'ID Autor': book.authorId,
+                        'ID Editora': book.publisherId
+                    })
+                );
+
+                console.table(formattedBooks);              
                 const bookId =  await askPositiveInteger(
                     'Informe o ID do livro: '
                 );             
@@ -243,7 +269,14 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n🏷️ Categorias disponíveis:');                
-                console.table(categories);
+                const formattedCategories = categories.map(
+                    category => ({
+                        ID: category.id,
+                        Nome: category.name
+                    })
+                );
+
+                console.table(formattedCategories);
 
                 const categoryId = await askPositiveInteger(
                     'Informe o ID da categoria: '
@@ -254,7 +287,18 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n📚 Livros disponíveis:');
-                console.table(books);                
+                const formattedBooks = books.map(
+                    (book) => ({
+                        ID: book.id,
+                        Título: book.title,
+                        ISBN: book.isbn,
+                        Ano: book.publicationYear,
+                        'ID Autor': book.authorId,
+                        'ID Editora': book.publisherId
+                    })
+                );
+
+                console.table(formattedBooks);               
                 const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
                 );             
@@ -285,7 +329,18 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n📚 Livros disponíveis:');
-                console.table(books);  
+                const formattedBooks = books.map(
+                    (book) => ({
+                        ID: book.id,
+                        Título: book.title,
+                        ISBN: book.isbn,
+                        Ano: book.publicationYear,
+                        'ID Autor': book.authorId,
+                        'ID Editora': book.publisherId
+                    })
+                );
+
+                console.table(formattedBooks);   
 
                 const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
@@ -300,7 +355,15 @@ Descrição: ${category.description}
                     break;
                 }
                 console.log('\n🏷️ Categorias do livro:');
-                console.table(categories);
+                const formattedCategories = categories.map(
+                    (category) => ({
+                        ID: category.id,
+                        Nome: category.name,
+                        Descrição: category.description ?? ''
+                    })
+                );
+
+                console.table(formattedCategories);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {

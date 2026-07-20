@@ -2,6 +2,7 @@ import { clientController, loanController, reportController } from "../config/de
 import type { Loan } from "../models/loan.js";
 import { rl } from "../utils/readline-util.js";
 import { askInput, askPositiveInteger, OperationCancelledError } from "../utils/input-helper.js";
+import { formatDate } from "../utils/format-helper.js";
 
 export async function showLoanMenu(): Promise<void> {
     let option = '';
@@ -41,7 +42,18 @@ export async function showLoanMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n📚 Livros disponíveis:');
-                console.table(books);
+                const formattedBooks = books.map(
+                    (book) => ({
+                        ID: book.id,
+                        Título: book.title,
+                        ISBN: book.isbn,
+                        Ano: book.publicationYear,
+                        'ID Autor': book.authorId,
+                        'ID Editora': book.publisherId
+                    })
+                );
+
+                console.table(formattedBooks);
                 const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
                 );
@@ -54,7 +66,14 @@ export async function showLoanMenu(): Promise<void> {
                     break;
                 }
                 console.log('\n👥 Clientes disponíveis:');
-                console.table(clients);
+                const formattedClients = clients.map(
+                    (client) => ({
+                        ID: client.id,
+                        Nome: client.name
+                    })
+                );
+
+                console.table(formattedClients);
 
                 const clientId = await askPositiveInteger(
                     'Informe o ID do cliente: '
@@ -88,7 +107,19 @@ export async function showLoanMenu(): Promise<void> {
                     );
                     break;
                 }
-                console.table(loans);
+                const formattedLoans = loans.map(
+                    (loan) => ({
+                        ID: loan.id,
+                        'ID Livro': loan.bookId,
+                        Vencimento: formatDate(loan.dueDate),
+                        Status:
+                            loan.status === 'ACTIVE'
+                                ? 'Ativo'
+                                : 'Devolvido'
+                    })
+                );
+
+                console.table(formattedLoans);
 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -153,7 +184,14 @@ Situação: ${loan.status}
                         break;
                 }
                 console.log('\n👥 Clientes disponíveis:');
-                console.table(clients);
+                const formattedClients = clients.map(
+                    (client) => ({
+                        ID: client.id,
+                        Nome: client.name
+                    })
+                );
+
+                console.table(formattedClients);
 
                 const clientId = await askPositiveInteger(
                         'Informe o ID do cliente: '
@@ -165,7 +203,19 @@ Situação: ${loan.status}
                         '\n⚠️ Nenhum empréstimo encontrado.');
                         break;
                 }
-                console.table(loans);
+                const formattedLoans = loans.map(
+                    (loan) => ({
+                        ID: loan.id,
+                        'ID Livro': loan.bookId,
+                        Vencimento: formatDate(loan.dueDate),
+                        Status:
+                            loan.status === 'ACTIVE'
+                                ? 'Ativo'
+                                : 'Devolvido'
+                    })
+                );
+
+                console.table(formattedLoans);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -190,7 +240,18 @@ Situação: ${loan.status}
                         break;
                 }
                 console.log('\n👥 Clientes disponíveis:');
-                console.table(clients);
+                const formattedClients = clients.map(
+                    (client) => ({
+                        ID: client.id,
+                        Nome: client.name,
+                        CPF: client.cpf,
+                        Email: client.email,
+                        Telefone: client.phone,
+                        Nascimento: formatDate(client.birthDate)
+                    })
+                );
+
+                console.table(formattedClients);
 
                 const clientId = await askPositiveInteger(
                         'Informe o ID do cliente: '
@@ -202,7 +263,19 @@ Situação: ${loan.status}
                         '\n⚠️ Nenhum empréstimo encontrado.');
                         break;
                 }
-                console.table(loans);
+                const formattedLoans = loans.map(
+                    (loan) => ({
+                        ID: loan.id,
+                        'ID Livro': loan.bookId,
+                        Vencimento: formatDate(loan.dueDate),
+                        Status:
+                            loan.status === 'ACTIVE'
+                                ? 'Ativo'
+                                : 'Devolvido'
+                    })
+                );
+
+                console.table(formattedLoans);
                 
             } catch(error) {
                 if (error instanceof OperationCancelledError) {
@@ -239,7 +312,19 @@ Situação: ${loan.status}
                         break;
                 }
                 
-                console.table(clientLoans);
+                const formattedLoans = clientLoans.map(
+                    (loan) => ({
+                        ID: loan.id,
+                        'ID Livro': loan.bookId,
+                        Vencimento: formatDate(loan.dueDate),
+                        Status:
+                            loan.status === 'ACTIVE'
+                                ? 'Ativo'
+                                : 'Devolvido'
+                    })
+                );
+
+                console.table(formattedLoans);
                 const loanId = await askPositiveInteger(
                         'Informe o ID do empréstimo: '
                 );
