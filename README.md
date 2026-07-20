@@ -262,6 +262,8 @@ bookstore-manager-cli/
 │   └── main.ts                      # Ponto de entrada da aplicação
 │
 ├── assets/
+│   ├── diagrams/
+│   │   └──database-diagram.png
 │   └── images/
 │       ├── associar-categorias.png
 │       ├── associar-categorias-2.png
@@ -464,9 +466,7 @@ PGDATABASE=bookstore_manager
 
 ### 6. Execute o script de criação das tabelas
 
-Execute o script SQL localizado em:
-
-Abra o PostgreSQL e execute o script:
+Abra o PostgreSQL e execute o script localizado em:
 
 ```text
 src/database/schema.sql
@@ -476,41 +476,27 @@ Esse script criará todas as tabelas necessárias para o funcionamento da aplica
 
 ### 7. Execute o script de carga inicial (opcional)
 
-Execute o script:
+Execute o script utilizando o Query Tool do pgAdmin ou outro cliente PostgreSQL de sua preferência, para inserir dados iniciais de teste no banco de dados:
 
 ```text
 src/database/seed.sql
 ```
 
-utilizando o Query Tool do pgAdmin ou outro cliente PostgreSQL de sua preferência, para inserir dados iniciais de teste no banco de dados.
-
 ### 8. Execute a aplicação
-
-Modo desenvolvimento:
 
 ```bash
 npm run dev
 ```
+
+Após a inicialização, será exibido o menu principal da aplicação.
 
 ### Scripts Disponíveis
 
-```bash
-npm run dev
-```
-
-Executa a aplicação em modo de desenvolvimento utilizando TSX.
-
-```bash
-npm run build
-```
-
-Compila o projeto TypeScript para JavaScript na pasta `dist`.
-
-```bash
-npm start
-```
-
-Executa a versão compilada da aplicação.
+| Script | Descrição |
+|----------|----------|
+| `npm run dev` | Executa a aplicação em ambiente de desenvolvimento utilizando TSX. |
+| `npm run build` | Compila o projeto TypeScript para JavaScript na pasta `dist`. |
+| `npm start` | Executa a versão compilada da aplicação. |
 
 > A pasta `dist` é gerada automaticamente após a execução do comando `npm run build`.
 
@@ -549,13 +535,13 @@ Demonstração do cadastro de um novo livro, incluindo seleção de autor, edito
 - Associação de categorias.
 
 <br>
-<p>
+<p align= "center">
   <img src="./assets/images/cadastro-livro.png">
   <br>
   <em>Preenchimento das informações do livro e seleção do autor cadastrado.</em>
 </p>
 
-<p>
+<p align= "center">
   <img src="./assets/images/cadastro-livro-2.png">
   <br>
   <em>Seleção da editora, associação de categorias e confirmação do cadastro do livro</em>
@@ -658,9 +644,9 @@ O sistema impede:
 
 Exemplo de utilização dos relatórios disponíveis no sistema.
 
-#### Inventário da Biblioteca
+#### 📚 Inventário da Biblioteca
 
-Exibe:
+**Exibe**:
 
 - quantidade total;
 - quantidade disponível;
@@ -673,9 +659,9 @@ Exibe:
   <em>Relatório contendo o acervo da biblioteca com quantidades totais, disponíveis e emprestadas.</em>
 </p>
 
-#### Empréstimos Ativos
+#### 📖 Empréstimos Ativos
 
-Lista:
+**Lista**:
 
 - cliente;
 - livro;
@@ -689,9 +675,11 @@ Lista:
   <em>Relatório com os empréstimos ativos, incluindo livro, cliente e data de vencimento.</em>
 </p>
 
-#### Livros Mais Emprestados
+#### 🏆 Livros Mais Emprestados
 
-Apresenta os livros ordenados pela quantidade de empréstimos realizados.
+**Apresenta:**  
+
+- livros ordenados pela quantidade de empréstimos realizados.
 
 <br>
 <p align="center">
