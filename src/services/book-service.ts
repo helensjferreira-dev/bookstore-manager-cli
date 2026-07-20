@@ -3,9 +3,10 @@ import { AuthorRepository } from '../repositories/author-repository.js';
 import { PublisherRepository } from '../repositories/publisher-repository.js';
 import { LoanRepository } from '../repositories/loan-repository.js';
 import type { Book } from '../models/book.js';
+import type { CategoryRepository } from '../repositories/category-repository.js';
 
 export class BookService {
-    constructor (private readonly bookRepository: BookRepository,private readonly  authorRepository: AuthorRepository, private readonly  publisherRepository: PublisherRepository, private readonly loanRepository: LoanRepository
+    constructor (private readonly bookRepository: BookRepository,private readonly  authorRepository: AuthorRepository, private readonly  publisherRepository: PublisherRepository, private readonly loanRepository: LoanRepository, private readonly categoryRepository: CategoryRepository
     ) {
     }
 
@@ -174,22 +175,47 @@ export class BookService {
                 await this.bookRepository.updateBook(book);
     }
 
-    public async deleteBook (id: number): Promise<void> {
+    public async deleteBook(id: number): Promise<void> {
 
-                if (id <= 0) {
-                    throw new Error('ID do livro inválido.');
-                }              
+        if (id <= 0) {
+            throw new Error(
+                'ID do livro inválido.'
+            );
+        }
 
-                const existingBook = await this.bookRepository.findBookById(id);
-                if (!existingBook) {
-                    throw new Error('Livro não encontrado.');
+        const existingBook =
+            await this.bookRepository
+                .findBookById(id);
 
-                }
-                const activeLoans = await this.loanRepository.findActiveLoansByBookId(id);
-                if (activeLoans.length > 0) {
-                    throw new Error('Não é possível remover o livro porque existem empréstimos ativos vinculados a ele.');
-                }
-                await this.bookRepository.deleteBook(id);
+        if (!existingBook) {
+            throw new Error(
+                'Livro não encontrado.'
+            );
+        }
 
+        const activeLoans =
+            await this.loanRepository
+                .findActiveLoansByBookId(id);
+
+        if (activeLoans.length > 0) {
+            throw new Error(
+                'Não é possível remover o livro porque existem empréstimos ativos vinculados a ele.'
+            );
+        }
+
+        const categories =
+            await this.categoryRepository
+                .listCategoriesByBook(id);
+
+        for (const category of categories) {
+
+            await this.categoryRepository
+                .removeCategoryFromBook(
+                    id,
+                    category.id!
+                );
+        }
+
+        await this.bookRepository.deleteBook(id);
     }
 }

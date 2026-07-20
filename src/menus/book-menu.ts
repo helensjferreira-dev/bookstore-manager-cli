@@ -14,6 +14,9 @@ export async function showBookMenu(): Promise<void> {
           MENU DE LIVROS
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Livro
 2 - Listar Livros
 3 - Buscar Livro por ID
@@ -43,9 +46,6 @@ export async function showBookMenu(): Promise<void> {
                 const totalQuantity = await askPositiveInteger(
                     'Quantidade total: '
                 );
-                const availableQuantity = await askPositiveInteger(
-                    'Quantidade disponível: '
-                );
                 const authors = await authorController.listAuthors();
                 if (authors.length === 0) {
                     console.log(
@@ -65,6 +65,17 @@ export async function showBookMenu(): Promise<void> {
                 const authorId = await askPositiveInteger(
                     'Informe o ID do autor: '
                 );
+
+                const author =
+                    await authorController
+                        .findAuthorById(authorId);
+
+                if (!author) {
+                    console.log(
+                        '\n⚠️ Autor não encontrado.'
+                    );
+                    break;
+                }
                 const publishers = await publisherController.listPublishers();
                 if (publishers.length === 0) {
                 console.log('\n⚠️ Nenhuma editora cadastrada.');
@@ -82,6 +93,17 @@ export async function showBookMenu(): Promise<void> {
                 const publisherId = await askPositiveInteger(
                     'Informe o ID da editora: '
                 );
+
+                const publisher =
+                    await publisherController
+                        .findPublisherById(publisherId);
+
+                if (!publisher) {
+                    console.log(
+                        '\n⚠️ Editora não encontrada.'
+                    );
+                    break;
+                }
                 const categories =
                 await categoryController.listCategories();
 
@@ -147,7 +169,7 @@ export async function showBookMenu(): Promise<void> {
                 }
 
                 await bookController.createBook({
-                    title, isbn, publicationYear, totalQuantity, availableQuantity, authorId, publisherId
+                    title, isbn, publicationYear, totalQuantity, availableQuantity: totalQuantity, authorId, publisherId
                 } as Book);
                 
 
@@ -288,9 +310,6 @@ ID da Editora: ${book.publisherId}
                 const totalQuantity = await askPositiveInteger(
                     'Nova quantidade total: '
                 );
-                const availableQuantity = await askPositiveInteger(
-                    'Nova quantidade disponível: '
-                );
                 const authors = await authorController.listAuthors();
                 if (authors.length === 0) {
                     console.log(
@@ -331,7 +350,7 @@ ID da Editora: ${book.publisherId}
                 );
 
                 await bookController.updateBook({
-                    id, title, isbn, publicationYear, totalQuantity, availableQuantity, authorId, publisherId} as Book);
+                    id, title, isbn, publicationYear, totalQuantity, availableQuantity: totalQuantity, authorId, publisherId} as Book);
                 console.log('\n✅ Livro atualizado com sucesso.');
                 
             } catch(error) {

@@ -64,7 +64,10 @@ export class ReportRepository {
 
         const query = `
             SELECT
+                id,
                 title,
+                isbn,
+                publication_year AS "publicationYear",
                 available_quantity AS "availableQuantity",
                 total_quantity AS "totalQuantity"
             FROM books

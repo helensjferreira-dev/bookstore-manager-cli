@@ -14,6 +14,9 @@ export async function showLoanMenu(): Promise<void> {
          MENU DE EMPRÉSTIMOS
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Empréstimo
 2 - Listar Empréstimos
 3 - Buscar Empréstimo por ID
@@ -47,7 +50,8 @@ export async function showLoanMenu(): Promise<void> {
                         ID: book.id,
                         Título: book.title,
                         ISBN: book.isbn,
-                        Ano: book.publicationYear
+                        Ano: book.publicationYear,
+                        Disponível: book.availableQuantity
                     })
                 );
 

@@ -227,9 +227,9 @@ const existingEmailClient =
                 if (!existingIdClient) {
                     throw new Error('Cliente não encontrado.');
                 }
-                const activeLoans = await this.loanRepository.findActiveLoansByClientId(id);
-                if (activeLoans.length > 0) {
-                    throw new Error('Não é possível remover o cliente porque existem empréstimos ativos vinculados a ele.');
+                const loans = await this.loanRepository.findLoanByClientId(id);
+                if (loans.length > 0) {
+                    throw new Error('Não é possível remover o cliente porque existem empréstimos vinculados a ele.');
                 }
 
                 await this.clientRepository.deleteClient(id);

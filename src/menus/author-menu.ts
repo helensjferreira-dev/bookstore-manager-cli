@@ -14,6 +14,9 @@ export async function showAuthorMenu(): Promise<void> {
           MENU DE AUTORES
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Autor
 2 - Listar Autores
 3 - Buscar Autor por ID

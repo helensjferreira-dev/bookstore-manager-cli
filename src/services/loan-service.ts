@@ -30,6 +30,9 @@ export class LoanService {
                 if (!client) {
                     throw new Error('Cliente não encontrado.');
                 }
+            const activeLoans = await this.loanRepository.findActiveLoansByClientId(loan.clientId);
+
+
             const hasSameBookLoan = activeLoans.some(
                 activeLoan =>
                     activeLoan.bookId === loan.bookId
@@ -40,10 +43,10 @@ export class LoanService {
                     'O cliente já possui um empréstimo ativo deste livro.'
                 );
             }
-            const activeLoans = await this.loanRepository.findActiveLoansByClientId(loan.clientId);
             if (activeLoans.length >= 3) {
                 throw new Error('O cliente já possui o número máximo de 3 empréstimos ativos.');
             }
+
             const hasOverdueLoan = activeLoans.some(
 
                 activeLoan => 

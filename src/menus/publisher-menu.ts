@@ -13,6 +13,9 @@ export async function showPublisherMenu(): Promise<void> {
            MENU DE EDITORAS
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Editora
 2 - Listar Editoras
 3 - Buscar Editora por ID

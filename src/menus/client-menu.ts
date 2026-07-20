@@ -14,6 +14,9 @@ export async function showClientMenu(): Promise<void> {
          MENU DE CLIENTES
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Cliente
 2 - Listar Clientes
 3 - Buscar Cliente por ID
@@ -79,10 +82,7 @@ export async function showClientMenu(): Promise<void> {
                     (client) => ({
                         ID: client.id,
                         Nome: client.name,
-                        CPF: client.cpf,
-                        Email: client.email,
-                        Telefone: client.phone,
-                        Nascimento: formatDate(client.birthDate)
+                        CPF: client.cpf
                     })
                 );
 

@@ -38,10 +38,11 @@ const bookService = new BookService(
     bookRepository,
     authorRepository,
     publisherRepository,
-    loanRepository
+    loanRepository,
+    categoryRepository
 )
 const categoryService = new CategoryService(
-    categoryRepository
+    categoryRepository, bookRepository
 );
 const clientService = new ClientService(
     clientRepository,

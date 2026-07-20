@@ -1,9 +1,10 @@
 import { CategoryRepository } from '../repositories/category-repository.js';
+import { BookRepository } from '../repositories/book-repository.js';
 import type { Category } from '../models/category.js';
 import { toTitleCase } from '../utils/format-helper.js';
 
 export class CategoryService {
-    constructor (private readonly categoryRepository: CategoryRepository) {
+    constructor (private readonly categoryRepository: CategoryRepository, private readonly bookRepository: BookRepository) {
 
     }
 
@@ -114,6 +115,15 @@ export class CategoryService {
         if (bookId <= 0) {
             throw new Error('ID do livro inválido.');
         }
+        const book =
+            await this.bookRepository
+                .findBookById(bookId);
+
+        if (!book) {
+            throw new Error(
+                'Livro não encontrado.'
+            );
+        }
 
         if (categoryId <= 0) {
             throw new Error('ID da categoria inválido.');
@@ -142,6 +152,7 @@ export class CategoryService {
             );
         }
 
+
         await this.categoryRepository
             .assignCategoryToBook(
                 bookId,
@@ -157,6 +168,15 @@ export class CategoryService {
         if (bookId <= 0) {
     throw new Error('ID do livro inválido.');
 }
+        const book =
+            await this.bookRepository
+                .findBookById(bookId);
+
+        if (!book) {
+            throw new Error(
+                'Livro não encontrado.'
+            );
+        }
 
         if (categoryId <= 0) {
             throw new Error('ID da categoria inválido.');
@@ -169,13 +189,27 @@ export class CategoryService {
             throw new Error('Categoria não encontrada.');
         }
         const categories =
-    await this.categoryRepository
-        .listCategoriesByBook(bookId);
+            await this.categoryRepository
+                .listCategoriesByBook(bookId);
+
+        const categoryAssigned =
+            categories.some(
+                category =>
+                    category.id === categoryId
+            );
+
+        if (!categoryAssigned) {
+            throw new Error(
+                'Esta categoria não está associada ao livro.'
+            );
+        }
+
         if (categories.length <= 1) {
-    throw new Error(
-        'Um livro deve possuir pelo menos uma categoria.'
-    );
-}
+            throw new Error(
+                'Um livro deve possuir pelo menos uma categoria.'
+            );
+        }
+
 
         await this.categoryRepository
     .removeCategoryFromBook(

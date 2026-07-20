@@ -148,16 +148,25 @@ export async function askISBN(
     const isbn =
         await askInput(question);
 
+    const formattedIsbn =
+        isbn.trim();
+
     const isbnRegex =
         /^(?:\d{10}|\d{13})$/;
 
-    if (!isbnRegex.test(isbn.trim())) {
+    if (!isbnRegex.test(formattedIsbn)) {
         throw new Error(
             'Formato de ISBN inválido.'
         );
     }
 
-    return isbn.trim();
+    if (/^(\d)\1+$/.test(formattedIsbn)) {
+        throw new Error(
+            'ISBN inválido.'
+        );
+    }
+
+    return formattedIsbn;
 }
 
 // CPF

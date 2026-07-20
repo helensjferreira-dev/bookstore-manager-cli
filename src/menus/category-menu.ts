@@ -13,6 +13,9 @@ export async function showCategoryMenu(): Promise<void> {
          MENU DE CATEGORIAS
 ========================================
 
+💡 Digite "cancelar" a qualquer momento 
+para interromper a operação atual.
+
 1 - Cadastrar Categoria
 2 - Listar Categorias
 3 - Buscar Categoria por ID
@@ -202,25 +205,6 @@ Descrição: ${category.description ?? '-'}
 
         case '6':
             try {
-
-                const categories = await categoryController.listCategories();
-                if (categories.length === 0) {
-                    console.log('\n⚠️ Nenhuma categoria cadastrada.');
-                    break;
-                }
-                console.log('\n🏷️ Categorias disponíveis:');                
-                const formattedCategories = categories.map(
-                    category => ({
-                        ID: category.id,
-                        Nome: category.name
-                    })
-                );
-
-                console.table(formattedCategories);
-
-                const categoryId = await askPositiveInteger(
-                    'Informe o ID da categoria: '
-                );
                 const books = await bookController.listBooks();
                 if (books.length === 0) {
                     console.log('\n⚠️ Nenhum livro cadastrado.');
@@ -243,6 +227,25 @@ Descrição: ${category.description ?? '-'}
                     'Informe o ID do livro: '
                 );             
 
+                const categories = await categoryController.listCategories();
+                if (categories.length === 0) {
+                    console.log('\n⚠️ Nenhuma categoria cadastrada.');
+                    break;
+                }
+                console.log('\n🏷️ Categorias disponíveis:');                
+                const formattedCategories = categories.map(
+                    category => ({
+                        ID: category.id,
+                        Nome: category.name
+                    })
+                );
+
+                console.table(formattedCategories);
+
+                const categoryId = await askPositiveInteger(
+                    'Informe o ID da categoria: '
+                );
+
                 await categoryController.assignCategoryToBook(bookId, categoryId)
 
                 console.log('\n✅ Categoria associada ao livro com sucesso.');
@@ -263,24 +266,6 @@ Descrição: ${category.description ?? '-'}
         case '7':
             try {
 
-                const categories = await categoryController.listCategories();
-                if (categories.length === 0) {
-                    console.log('\n⚠️ Nenhuma categoria cadastrada.');
-                    break;
-                }
-                console.log('\n🏷️  Categorias disponíveis:');                
-                const formattedCategories = categories.map(
-                    category => ({
-                        ID: category.id,
-                        Nome: category.name
-                    })
-                );
-
-                console.table(formattedCategories);
-
-                const categoryId = await askPositiveInteger(
-                    'Informe o ID da categoria: '
-                );
                 const books = await bookController.listBooks();
                 if (books.length === 0) {
                     console.log('\n⚠️ Nenhum livro cadastrado.');
@@ -301,7 +286,35 @@ Descrição: ${category.description ?? '-'}
                 console.table(formattedBooks);               
                 const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
-                );             
+                );
+                const book =
+                    await bookController.findBookById(bookId);
+
+                if (!book) {
+                    console.log(
+                        '\n⚠️ Livro não encontrado.'
+                    );
+                    break;
+                }           
+
+                const categories = await categoryController.listCategoriesByBook(bookId);
+                if (categories.length === 0) {
+                    console.log('⚠️ Este livro não possui categorias associadas.');
+                    break;
+                }
+                console.log('\n🏷️  Categorias associadas ao livro:');                
+                const formattedCategories = categories.map(
+                    category => ({
+                        ID: category.id,
+                        Nome: category.name
+                    })
+                );
+
+                console.table(formattedCategories);
+
+                const categoryId = await askPositiveInteger(
+                    'Informe o ID da categoria: '
+                );
 
                 await categoryController.removeCategoryFromBook(bookId, categoryId)
 
@@ -344,7 +357,16 @@ Descrição: ${category.description ?? '-'}
 
                 const bookId = await askPositiveInteger(
                     'Informe o ID do livro: '
-                );             
+                );
+                const book =
+                    await bookController.findBookById(bookId);
+
+                if (!book) {
+                    console.log(
+                        '\n⚠️ Livro não encontrado.'
+                    );
+                    break;
+                }          
 
                 const categories = await categoryController.listCategoriesByBook(bookId);
 
